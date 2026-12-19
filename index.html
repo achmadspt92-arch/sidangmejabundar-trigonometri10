@@ -1,0 +1,4065 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidang Meja Bundar: Trigonometri (Matematika SMA)</title>
+  <meta name="description" content="Papan sidang diskusi kelas interaktif berbasis kartu argumen untuk materi Trigonometri SMA, dirancang 100% offline satu berkas HTML untuk papan interaktif digital." />
+  <meta property="og:title" content="Sidang Meja Bundar: Trigonometri (Matematika SMA)" />
+  <meta property="og:description" content="Debat meja bundar berbasis kartu argumen materi Trigonometri SMA untuk papan interaktif digital." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* =====================================================================
+       SIDANG MEJA BUNDAR: TRIGONOMETRI (MATEMATIKA SMA)
+       100% Offline Single-File Stylesheet (No External CDN)
+       ===================================================================== */
+    :root {
+      --canvas: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-subtle: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", "Trebuchet MS", "Noto Sans", system-ui, -apple-system, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SF Mono", "Consolas", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--canvas);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .math {
+      font-family: var(--font-math);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .math-upright {
+      font-family: var(--font-math);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px 18px 36px;
+    }
+
+    /* ---------------- BUTTON TACTILE BLOCKS ---------------- */
+    .btn-block {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.12s ease,
+                  filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-block svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-block:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-block:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn-block:focus-visible {
+      outline: 3px solid #0F172A;
+      outline-offset: 2px;
+    }
+
+    /* ---------------- TOP BAR ---------------- */
+    .topbar {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 55%, #EC4899 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(19px, 2.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Utility Mode Buttons */
+    .btn-random {
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #9A3412, 0 6px 14px rgba(234, 88, 12, 0.25);
+    }
+    .btn-random:active { box-shadow: 0 1px 0 #9A3412; }
+
+    .btn-sound {
+      background: linear-gradient(135deg, #0D9488, #0F766E);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #115E59, 0 6px 14px rgba(13, 148, 136, 0.22);
+    }
+    .btn-sound.is-muted {
+      background: linear-gradient(135deg, #64748B, #475569);
+      box-shadow: 0 4px 0 #334155;
+    }
+    .btn-sound:active { box-shadow: 0 1px 0 #115E59; }
+
+    .btn-lab {
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #4C1D95, 0 6px 14px rgba(124, 58, 237, 0.25);
+    }
+    .btn-lab:active { box-shadow: 0 1px 0 #4C1D95; }
+
+    .btn-fullscreen {
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #020617, 0 6px 14px rgba(15, 23, 42, 0.25);
+    }
+    .btn-fullscreen:active { box-shadow: 0 1px 0 #020617; }
+
+    /* Session Strip (6 distinct colorful blocks) */
+    .session-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .session-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 54px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.14s ease,
+                  opacity 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+
+    .session-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .session-btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .session-btn:focus-visible {
+      outline: 3px solid #0F172A;
+      outline-offset: 2px;
+    }
+
+    .session-btn .s-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      line-height: 1.1;
+    }
+
+    .session-btn .s-label {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .session-btn:not(.active) {
+      opacity: 0.86;
+    }
+
+    .session-btn.active {
+      opacity: 1;
+      border-color: #0F172A;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px var(--s-glow, rgba(15, 23, 42, 0.2)), 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    /* ---------------- MAIN GRID ---------------- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+      position: sticky;
+      top: 14px;
+    }
+
+    /* ---------------- PROMPT / CONFLICT CARD ---------------- */
+    .prompt-card {
+      background: var(--surface);
+      border: 2px solid var(--session-color, #4F46E5);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .prompt-banner {
+      padding: 12px 20px;
+      background: var(--session-gradient, linear-gradient(135deg, #4F46E5, #4338CA));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-meta {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-body {
+      padding: 18px 22px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .prompt-title {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .prompt-question {
+      margin: 0 0 16px;
+      font-size: clamp(16px, 1.65vw, 21px);
+      font-weight: 600;
+      color: #1E293B;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-trap {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #881337, 0 6px 14px rgba(225, 29, 72, 0.24);
+      min-height: 50px;
+      padding: 10px 18px;
+      font-size: 15px;
+    }
+    .btn-trap.is-open {
+      background: linear-gradient(135deg, #0F172A, #334155);
+      box-shadow: 0 4px 0 #020617;
+    }
+    .btn-trap:active { box-shadow: 0 1px 0 #881337; }
+
+    .btn-open-lab-inline {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #075985, 0 6px 14px rgba(2, 132, 199, 0.22);
+      min-height: 50px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    .btn-open-lab-inline:active { box-shadow: 0 1px 0 #075985; }
+
+    .diagram-frame {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .diagram-frame svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .trap-drawer {
+      margin: 0 22px 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FFF1F2, #FFE4E6);
+      border: 2px solid #FB7185;
+      color: #881337;
+      display: none;
+      animation: fadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .trap-drawer.open {
+      display: block;
+    }
+
+    .trap-drawer h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #9F1239;
+    }
+
+    .trap-drawer p {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4C0519;
+      line-height: 1.5;
+    }
+
+    .trap-boundary {
+      font-size: 14px;
+      font-weight: 700;
+      color: #881337;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #FDA4AF;
+    }
+
+    /* ---------------- 4 MEJA GRID ---------------- */
+    .tables-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .tables-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tables-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .btn-reset-used {
+      background: linear-gradient(135deg, #64748B, #475569);
+      color: #FFFFFF;
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 12px;
+      box-shadow: 0 3px 0 #334155;
+    }
+    .btn-reset-used:active { box-shadow: 0 1px 0 #334155; }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2.5px solid var(--t-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Table themes matching explicit user specs */
+    .table-A {
+      --t-grad: linear-gradient(135deg, #1D4ED8, #0284C7);
+      --t-tint: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+      --t-border: #2563EB;
+      --t-ink: #1E3A8A;
+      --t-soft: #DBEAFE;
+    }
+    .table-B {
+      --t-grad: linear-gradient(135deg, #047857, #059669);
+      --t-tint: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      --t-border: #059669;
+      --t-ink: #064E3B;
+      --t-soft: #D1FAE5;
+    }
+    .table-C {
+      --t-grad: linear-gradient(135deg, #C2410C, #D97706);
+      --t-tint: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+      --t-border: #EA580C;
+      --t-ink: #7C2D12;
+      --t-soft: #FFEDD5;
+    }
+    .table-D {
+      --t-grad: linear-gradient(135deg, #6D28D9, #7C3AED);
+      --t-tint: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%);
+      --t-border: #7C3AED;
+      --t-ink: #4C1D95;
+      --t-soft: #EDE9FE;
+    }
+
+    .table-head {
+      background: var(--t-grad);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .table-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .table-badge svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .table-head-text {
+      min-width: 0;
+    }
+
+    .table-code {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      line-height: 1.1;
+    }
+
+    .table-name {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .table-body {
+      background: var(--t-tint);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .table-lens-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .lens-line {
+      color: #1E293B;
+    }
+
+    .lens-line strong {
+      color: var(--t-ink);
+    }
+
+    .table-claim {
+      background: #FFFFFF;
+      border: 1.5px solid var(--t-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .table-claim-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--t-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .role-btn {
+      min-height: 50px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 0;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.12s ease,
+                  filter 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .role-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .role-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .role-btn:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    .role-btn:focus-visible {
+      outline: 3px solid #0F172A;
+      outline-offset: 2px;
+    }
+
+    /* 4 distinct colorful gradients for the 4 role card buttons */
+    .role-opening {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      box-shadow: 0 3px 0 #1E3A8A;
+    }
+    .role-definition {
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 3px 0 #064E3B;
+    }
+    .role-rebuttal {
+      background: linear-gradient(135deg, #EA580C, #C2410C);
+      box-shadow: 0 3px 0 #7C2D12;
+    }
+    .role-synthesis {
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      box-shadow: 0 3px 0 #4C1D95;
+    }
+
+    /* Used state turns into a checked pastel block */
+    .role-btn.is-used,
+    .challenge-btn.is-used {
+      background: linear-gradient(135deg, #DCFCE7, #BBF7D0) !important;
+      color: #14532D !important;
+      border: 2px dashed #22C55E !important;
+      box-shadow: none !important;
+    }
+
+    .role-btn .role-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ---------------- TIMER PANEL ---------------- */
+    .side-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .side-card-head {
+      padding: 13px 16px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timer-head {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    }
+
+    .challenge-head {
+      background: linear-gradient(135deg, #BE185D, #9333EA);
+    }
+
+    .side-card-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-card-head svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .side-card-body {
+      padding: 16px;
+    }
+
+    .timer-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      width: 170px;
+      height: 170px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: #E2E8F0;
+      stroke-width: 13;
+    }
+
+    .timer-ring-fg {
+      fill: none;
+      stroke: #059669;
+      stroke-width: 13;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+    }
+
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timer-digits {
+      font-family: var(--font-mono);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .timer-status-text {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #047857;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .timer-status-text.warn { color: #B45309; }
+    .timer-status-text.danger { color: #BE123C; }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10B981, #059669);
+      border-radius: 999px;
+      transition: width 0.25s linear, background 0.25s ease;
+    }
+
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .preset-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .btn-timer-start {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #064E3B;
+      min-height: 52px;
+      font-size: 15px;
+    }
+    .btn-timer-start:active { box-shadow: 0 1px 0 #064E3B; }
+
+    .btn-timer-pause {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #92400E;
+      min-height: 52px;
+      font-size: 15px;
+    }
+    .btn-timer-pause:active { box-shadow: 0 1px 0 #92400E; }
+
+    .btn-timer-reset {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #881337;
+      min-height: 50px;
+      font-size: 14px;
+    }
+    .btn-timer-reset:active { box-shadow: 0 1px 0 #881337; }
+
+    .btn-timer-add {
+      background: linear-gradient(135deg, #0284C7, #0369A1);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #075985;
+      min-height: 50px;
+      font-size: 14px;
+    }
+    .btn-timer-add:active { box-shadow: 0 1px 0 #075985; }
+
+    .timer-pulse {
+      animation: timerPulse 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes timerPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.03); }
+    }
+
+    /* ---------------- CHALLENGE BANK ---------------- */
+    .challenge-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .challenge-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.25;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.12s ease,
+                  filter 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .challenge-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .challenge-btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .challenge-btn:focus-visible {
+      outline: 3px solid #0F172A;
+      outline-offset: 2px;
+    }
+
+    .challenge-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .c-meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-bottom: 1px;
+    }
+
+    .c-magenta {
+      background: linear-gradient(135deg, #DB2777, #BE185D);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #831843;
+    }
+    .c-yellow {
+      background: linear-gradient(135deg, #FACC15, #EAB308);
+      color: #422006;
+      box-shadow: 0 3px 0 #A16207;
+    }
+    .c-cyan {
+      background: linear-gradient(135deg, #0891B2, #0E7490);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #155E75;
+    }
+    .c-lime {
+      background: linear-gradient(135deg, #84CC16, #65A30D);
+      color: #1A2E05;
+      box-shadow: 0 3px 0 #3F6212;
+    }
+
+    .challenge-count {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.94;
+      white-space: nowrap;
+    }
+
+    /* ---------------- CONCLUSION FOOTER BAND ---------------- */
+    .conclusion-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 2.5px solid #0EA5E9;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .conclusion-head {
+      background: linear-gradient(135deg, #0284C7, #4F46E5);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .conclusion-head h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .conclusion-head svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .save-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .conclusion-body {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .conclusion-starters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .starter-btn {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #BAE6FD;
+      background: #F0F9FF;
+      color: #0369A1;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .starter-btn:hover {
+      background: #E0F2FE;
+      transform: translateY(-1px);
+    }
+
+    .conclusion-input {
+      width: 100%;
+      min-height: 82px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .conclusion-input:focus {
+      outline: none;
+      border-color: #2563EB;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .conclusion-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .conclusion-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy-note {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #064E3B;
+    }
+    .btn-export-note {
+      background: linear-gradient(135deg, #4F46E5, #4338CA);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #312E81;
+    }
+    .btn-clear-note {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #881337;
+    }
+
+    .keyboard-tip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    /* ---------------- MODALS ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-head {
+      padding: 20px 26px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-kicker {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.94;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .modal-close-icon {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .modal-close-icon:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .modal-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-main-prompt {
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.38;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .modal-math-box {
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: var(--font-math);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 700;
+      color: #1E293B;
+      text-align: center;
+    }
+
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .modal-detail-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .modal-detail-box strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .modal-detail-box p {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 16px 26px 22px;
+      border-top: 2px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mark-used {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #064E3B;
+      min-height: 54px;
+      padding: 12px 22px;
+      font-size: 15.5px;
+    }
+    .btn-mark-used.is-used {
+      background: linear-gradient(135deg, #64748B, #475569);
+      box-shadow: 0 4px 0 #334155;
+    }
+
+    .btn-modal-timer {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #1E3A8A;
+      min-height: 54px;
+      padding: 12px 20px;
+      font-size: 15px;
+    }
+
+    .btn-modal-close {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #881337;
+      min-height: 54px;
+      padding: 12px 22px;
+      font-size: 15.5px;
+    }
+
+    /* ---------------- OFFLINE TRIG LAB MODAL ---------------- */
+    .lab-panel {
+      max-width: 980px;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .lab-canvas-box {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-readouts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .readout-tile {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+    }
+
+    .readout-tile .r-label {
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.86;
+      margin-bottom: 2px;
+    }
+
+    .readout-tile .r-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .r-sin { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .r-cos { background: #EFF6FF; border-color: #3B82F6; color: #1E40AF; }
+    .r-tan { background: #FFF7ED; border-color: #F97316; color: #9A3412; }
+    .r-rad { background: #F5F3FF; border-color: #8B5CF6; color: #5B21B6; }
+
+    .lab-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #F1F5F9;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      margin-top: 14px;
+    }
+
+    .lab-slider-wrap label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .lab-slider {
+      flex: 1;
+      min-width: 180px;
+      height: 12px;
+      accent-color: #7C3AED;
+      cursor: pointer;
+    }
+
+    .lab-snaps {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .snap-btn {
+      min-height: 40px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .snap-btn:hover {
+      background: #EDE9FE;
+      border-color: #7C3AED;
+      color: #5B21B6;
+    }
+
+    .snap-btn.active {
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      border-color: #5B21B6;
+      color: #FFFFFF;
+    }
+
+    .btn-lab-sweep {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #064E3B;
+      min-height: 44px;
+      padding: 8px 16px;
+    }
+
+    /* ---------------- TOAST ---------------- */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1240px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-col {
+        position: static;
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 16px;
+      }
+      .challenge-list {
+        max-height: 410px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .session-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .prompt-body {
+        grid-template-columns: 1fr;
+      }
+      .tables-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-col {
+        grid-template-columns: 1fr;
+      }
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .lab-readouts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 10px 10px 28px;
+      }
+      .topbar {
+        padding: 12px;
+      }
+      .session-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .challenge-list {
+        grid-template-columns: 1fr;
+      }
+      .modal-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-head, .modal-body, .modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* ---------------- TATA CARA SIDANG (TAMPILAN AWAL) ---------------- */
+    .btn-guide-toggle {
+      background: linear-gradient(135deg, #D97706, #B45309);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #78350F, 0 6px 14px rgba(217, 119, 6, 0.24);
+    }
+    .btn-guide-toggle:active { box-shadow: 0 1px 0 #78350F; }
+
+    .btn-guide-audio-top {
+      background: linear-gradient(135deg, #0D9488, #0F766E);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #115E59, 0 6px 14px rgba(13, 148, 136, 0.24);
+    }
+    .btn-guide-audio-top.is-speaking {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      box-shadow: 0 4px 0 #881337, 0 6px 14px rgba(225, 29, 72, 0.28);
+    }
+    .btn-guide-audio-top:active { box-shadow: 0 1px 0 #115E59; }
+
+    .guide-card {
+      background: var(--surface);
+      border: 2.5px solid #0D9488;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .guide-card.is-collapsed {
+      display: none;
+    }
+
+    .guide-header {
+      background: linear-gradient(135deg, #0F766E 0%, #1D4ED8 55%, #6D28D9 100%);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .guide-title-wrap h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 800;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-title-wrap p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0.94;
+    }
+
+    .btn-guide-collapse {
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      color: #FFFFFF;
+      min-height: 46px;
+      padding: 8px 16px;
+      box-shadow: none;
+    }
+    .btn-guide-collapse:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .guide-audio-bar {
+      background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%);
+      border-bottom: 2px solid #CCFBF1;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .guide-audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-audio-play {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #064E3B;
+      min-height: 48px;
+      padding: 8px 18px;
+    }
+    .btn-audio-pause {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #92400E;
+      min-height: 48px;
+      padding: 8px 16px;
+    }
+    .btn-audio-stop {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #881337;
+      min-height: 48px;
+      padding: 8px 16px;
+    }
+
+    .btn-audio-pause:disabled,
+    .btn-audio-stop:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .audio-speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .speed-btn {
+      min-height: 38px;
+      min-width: 48px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .speed-btn.active {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .guide-audio-status {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0F766E;
+      min-width: 210px;
+      flex: 1;
+      text-align: right;
+    }
+
+    .guide-audio-status small {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .guide-body {
+      padding: 18px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-step {
+      background: #FFFFFF;
+      border: 2px solid var(--gs-border, #CBD5E1);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .guide-step.is-speaking {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 4px var(--gs-glow, rgba(13, 148, 136, 0.35)), 0 10px 22px rgba(15, 23, 42, 0.12);
+    }
+
+    .guide-step-head {
+      background: var(--gs-grad);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .guide-step-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .guide-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .guide-step-head h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .btn-step-listen {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background 0.12s ease;
+    }
+    .btn-step-listen:hover {
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .guide-step-content {
+      padding: 12px 14px 14px;
+      background: var(--gs-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #1E293B;
+      flex: 1;
+    }
+
+    .guide-role-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .guide-role-row strong {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gs-ink);
+    }
+
+    .guide-footer-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .guide-rules-box {
+      flex: 1;
+      min-width: 280px;
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: #78350F;
+    }
+
+    .guide-rules-box h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #92400E;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .guide-rules-list li::before {
+      content: "✓ ";
+      color: #D97706;
+      font-weight: 900;
+    }
+
+    .btn-start-debate {
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px rgba(37, 99, 235, 0.25);
+      min-height: 56px;
+      padding: 12px 24px;
+      font-size: 15.5px;
+      align-self: center;
+    }
+    .btn-start-debate:active { box-shadow: 0 1px 0 #1E3A8A; }
+
+    @media (max-width: 1120px) {
+      .guide-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .guide-audio-status {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .guide-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .guide-rules-list {
+        grid-template-columns: 1fr;
+      }
+      .guide-header,
+      .guide-audio-bar,
+      .guide-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .btn-start-debate {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== BILAH ATAS ==================== -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 12 L18.5 7.5"></path>
+              <path d="M18.5 7.5 L18.5 12 L12 12"></path>
+              <path d="M3 12 h18 M12 3 v18" opacity="0.45"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Sidang Meja Bundar: Trigonometri</h1>
+            <p class="brand-sub">Papan Debat Berbasis Kartu Argumen · Matematika SMA · 4 Meja Sudut Pandang</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn-block btn-random" id="btnRandomSession" title="Pilih sesi konflik secara acak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>Acak Sesi</span>
+          </button>
+
+          <button type="button" class="btn-block btn-guide-toggle" id="btnToggleGuide" aria-expanded="true" title="Tampilkan atau sembunyikan panduan tata cara sidang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span id="guideToggleLabel">Tata Cara</span>
+          </button>
+
+          <button type="button" class="btn-block btn-guide-audio-top" id="btnTopGuideAudio" title="Putar atau hentikan audio pembacaan tata cara sidang saja">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="topGuideAudioLabel">Audio Tata Cara</span>
+          </button>
+
+          <button type="button" class="btn-block btn-lab" id="btnOpenLab" title="Buka Lab Visual Lingkaran Satuan & Grafik Sinus offline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"></path>
+              <line x1="2" y1="12" x2="22" y2="12" opacity="0.5"></line>
+            </svg>
+            <span>Lab Trigonometri</span>
+          </button>
+
+          <button type="button" class="btn-block btn-fullscreen" id="btnFullscreen" title="Masuk atau keluar mode layar penuh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span id="fsLabel">Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Tombol Sesi Konflik Konsep -->
+      <nav class="session-strip" id="sessionStrip" aria-label="Pilih Sesi Konflik Konsep"></nav>
+    </header>
+
+    <!-- ==================== TATA CARA SIDANG (TAMPILAN AWAL) ==================== -->
+    <section class="guide-card" id="guideCard" aria-label="Tata Cara Sidang Meja Bundar di Kelas">
+      <div class="guide-header">
+        <div class="guide-title-wrap">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Tata Cara Sidang Meja Bundar di Kelas</span>
+          </h2>
+          <p>Baca atau dengarkan panduan 6 langkah ini sebelum memulai agar Guru (Moderator) dan Siswa (4 Meja) langsung paham alurnya.</p>
+        </div>
+        <button type="button" class="btn-block btn-guide-collapse" id="btnCollapseGuide">
+          <span>Sembunyikan Panduan</span>
+        </button>
+      </div>
+
+      <!-- Bilah Audio Khusus Tata Cara Sidang -->
+      <div class="guide-audio-bar">
+        <div class="guide-audio-controls">
+          <button type="button" class="btn-block btn-audio-play" id="btnGuidePlayAll">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span id="guidePlayLabel">Putar Audio Tata Cara</span>
+          </button>
+          <button type="button" class="btn-block btn-audio-pause" id="btnGuidePause" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            <span id="guidePauseLabel">Jeda</span>
+          </button>
+          <button type="button" class="btn-block btn-audio-stop" id="btnGuideStop" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+            <span>Hentikan</span>
+          </button>
+          <div class="audio-speed-group" role="group" aria-label="Kecepatan suara">
+            <button type="button" class="speed-btn" data-rate="0.9">0.9x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
+          </div>
+        </div>
+        <div class="guide-audio-status">
+          <span id="guideAudioStatusText">Siap membacakan panduan suara (6 langkah + aturan emas)</span>
+          <small>Hanya audio tata cara sidang (tanpa efek klik tombol) · suara bawaan perangkat offline</small>
+        </div>
+      </div>
+
+      <div class="guide-body">
+        <div class="guide-steps-grid" id="guideStepsGrid"></div>
+
+        <div class="guide-footer-row">
+          <div class="guide-rules-box">
+            <h4>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 14"></polyline></svg>
+              <span>Aturan Emas Sidang Kelas</span>
+            </h4>
+            <ul class="guide-rules-list">
+              <li>Serang argumen dan asumsi, bukan orangnya</li>
+              <li>Wajib sebut contoh sudut, grafik, atau angka nyata</li>
+              <li>Dengarkan sampai selesai baru klik sanggahan</li>
+              <li>Patuhi batas waktu 90 detik per pembicara</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-block btn-start-debate" id="btnStartDebate">
+            <span>Mulai Sidang Sekarang ↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AREA UTAMA ==================== -->
+    <main class="main-grid">
+      <!-- KOLOM KIRI / TENGAH: PEMANTIK KONFLIK & 4 MEJA -->
+      <section class="stage-col">
+        <!-- Kartu Pemantik Konflik -->
+        <article class="prompt-card" id="promptCard">
+          <div class="prompt-banner" id="promptBanner">
+            <div class="prompt-meta" id="promptMeta"></div>
+            <span style="font-size:12.5px;font-weight:800;opacity:0.95;" id="promptSessionCode"></span>
+          </div>
+          <div class="prompt-body">
+            <div>
+              <h2 class="prompt-title" id="promptTitle"></h2>
+              <p class="prompt-question" id="promptQuestion"></p>
+              <div class="prompt-actions">
+                <button type="button" class="btn-block btn-trap" id="btnToggleTrap" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  <span id="trapBtnLabel">Buka Jebakan / Batas Berlaku</span>
+                </button>
+                <button type="button" class="btn-block btn-open-lab-inline" id="btnInlineLab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                  </svg>
+                  <span>Peragakan di Lab Visual</span>
+                </button>
+              </div>
+            </div>
+            <div class="diagram-frame">
+              <div id="sessionDiagram" style="width:100%;display:flex;justify-content:center;"></div>
+              <div class="diagram-caption" id="diagramCaption"></div>
+            </div>
+          </div>
+
+          <div class="trap-drawer" id="trapDrawer" role="region" aria-label="Jebakan dan Batas Berlaku">
+            <h4>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>Jebakan Konsep yang Sering Terjadi</span>
+            </h4>
+            <p id="trapText"></p>
+            <div class="trap-boundary" id="trapBoundary"></div>
+          </div>
+        </article>
+
+        <!-- Judul Grid 4 Meja -->
+        <div class="tables-header">
+          <h2>4 Meja Sudut Pandang &amp; Kartu Giliran</h2>
+          <div class="tables-progress">
+            <span id="rolesUsedSummary" class="tabular">0 / 16 kartu giliran terpakai</span>
+            <button type="button" class="btn-block btn-reset-used" id="btnResetSessionUsed">
+              Reset Tanda Terpakai
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Blok Meja -->
+        <div class="tables-grid" id="tablesGrid"></div>
+      </section>
+
+      <!-- KOLOM KANAN: TIMER DISKUSI & BANK KARTU TANTANGAN -->
+      <aside class="side-col">
+        <!-- Panel Timer Diskusi -->
+        <section class="side-card" aria-label="Timer Diskusi">
+          <div class="side-card-head timer-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2.5"></path>
+                <path d="M9 2h6"></path>
+              </svg>
+              <span>Timer Giliran</span>
+            </h3>
+            <span id="timerTurnLabel" style="font-size:12px;font-weight:700;opacity:0.9;">90 detik / giliran</span>
+          </div>
+          <div class="side-card-body">
+            <div class="timer-visual" id="timerVisual">
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring-svg" viewBox="0 0 170 170" aria-hidden="true">
+                  <circle class="timer-ring-bg" cx="85" cy="85" r="72"></circle>
+                  <circle class="timer-ring-fg" id="timerRingFg" cx="85" cy="85" r="72" stroke-dasharray="452.39" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="timer-center">
+                  <div class="timer-digits tabular" id="timerDigits">01:30</div>
+                  <div class="timer-status-text" id="timerStatus">● Siap Dimulai</div>
+                </div>
+              </div>
+              <div class="timer-bar-track" aria-hidden="true">
+                <div class="timer-bar-fill" id="timerBarFill"></div>
+              </div>
+            </div>
+
+            <div class="timer-presets" role="group" aria-label="Durasi cepat">
+              <button type="button" class="preset-btn" data-sec="60">60d</button>
+              <button type="button" class="preset-btn active" data-sec="90">90d</button>
+              <button type="button" class="preset-btn" data-sec="120">120d</button>
+              <button type="button" class="preset-btn" data-sec="180">180d</button>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn-block btn-timer-start" id="btnTimerStart">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>Mulai</span>
+              </button>
+              <button type="button" class="btn-block btn-timer-pause" id="btnTimerPause">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <span>Jeda</span>
+              </button>
+              <button type="button" class="btn-block btn-timer-reset" id="btnTimerReset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                <span>Reset</span>
+              </button>
+              <button type="button" class="btn-block btn-timer-add" id="btnTimerAdd">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>+30d</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Bank Kartu Tantangan / Interupsi -->
+        <section class="side-card" aria-label="Bank Kartu Tantangan">
+          <div class="side-card-head challenge-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Kartu Tantangan</span>
+            </h3>
+            <span class="challenge-count tabular" id="challengeUsedSummary">0 / 10 terpakai</span>
+          </div>
+          <div class="side-card-body">
+            <div class="challenge-list" id="challengeList"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==================== CATATAN KESIMPULAN KELAS ==================== -->
+    <section class="conclusion-card" aria-label="Catatan Kesimpulan Kelas">
+      <div class="conclusion-head">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Kesimpulan Bersama Kelas (1 Kalimat Sintesis — <span id="conclusionSessionTitle"></span>)</span>
+        </h3>
+        <span class="save-hint" id="saveStatus">Tersimpan otomatis di perangkat</span>
+      </div>
+      <div class="conclusion-body">
+        <div class="conclusion-starters" aria-label="Pemula kalimat cepat">
+          <span style="font-size:12.5px;font-weight:800;color:#475569;">Pemula cepat:</span>
+          <button type="button" class="starter-btn" data-starter="Rumus ini berlaku penuh ketika ">Rumus ini berlaku ketika...</button>
+          <button type="button" class="starter-btn" data-starter="Kesepakatan 4 meja: ">Kesepakatan 4 meja...</button>
+          <button type="button" class="starter-btn" data-starter="Batas konsep yang harus diingat adalah ">Batas konsep...</button>
+        </div>
+        <textarea
+          id="conclusionInput"
+          class="conclusion-input"
+          placeholder="Ketik 1 kalimat kesimpulan hasil sidang debat kelas untuk sesi ini (tersimpan otomatis)..."
+          maxlength="500"
+        ></textarea>
+        <div class="conclusion-actions">
+          <div class="conclusion-btn-group">
+            <button type="button" class="btn-block btn-copy-note" id="btnCopyNote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Salin Catatan</span>
+            </button>
+            <button type="button" class="btn-block btn-export-note" id="btnExportAllNotes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Unduh Semua Sesi (.txt)</span>
+            </button>
+            <button type="button" class="btn-block btn-clear-note" id="btnClearNote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              <span>Hapus Sesi Ini</span>
+            </button>
+          </div>
+          <div class="keyboard-tip">Pintasan papan: Spasi = Mulai/Jeda Timer · Panah Kiri/Kanan = Ganti Sesi · Esc = Tutup Kartu</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODAL KARTU AKTIF (PRESENTASI BESAR) ==================== -->
+  <div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head" id="modalHead">
+        <div>
+          <div class="modal-kicker" id="modalKicker"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close-icon" id="modalCloseTop" aria-label="Tutup kartu">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-main-prompt" id="modalPrompt"></p>
+        <div class="modal-math-box" id="modalMath"></div>
+        <div class="modal-detail-grid">
+          <div class="modal-detail-box">
+            <strong id="modalDetailLeftLabel">Pertanyaan Pemandu</strong>
+            <p id="modalDetailLeftText"></p>
+          </div>
+          <div class="modal-detail-box">
+            <strong id="modalDetailRightLabel">Catatan Guru / Strategi Bicara</strong>
+            <p id="modalDetailRightText"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-block btn-mark-used" id="btnToggleCardUsed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="markUsedLabel">Tandai Sudah Terpakai</span>
+        </button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-block btn-modal-timer" id="btnStartTimerFromModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5"></path></svg>
+            <span>Reset &amp; Mulai Timer</span>
+          </button>
+          <button type="button" class="btn-block btn-modal-close" id="btnCloseModal">
+            <span>Tutup</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LAB VISUAL TRIGONOMETRI (OFFLINE) ==================== -->
+  <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+    <div class="modal-panel lab-panel">
+      <div class="modal-head" style="background:linear-gradient(135deg,#6D28D9,#2563EB);">
+        <div>
+          <div class="modal-kicker">Alat Peraga Visual Offline</div>
+          <h3 class="modal-title" id="labTitle">Lab Lingkaran Satuan &amp; Gelombang Trigonometri</h3>
+        </div>
+        <button type="button" class="modal-close-icon" id="labCloseTop" aria-label="Tutup lab">×</button>
+      </div>
+      <div class="modal-body" style="padding-bottom:18px;">
+        <div class="lab-grid">
+          <div class="lab-canvas-box">
+            <svg id="labCircleSvg" viewBox="0 0 300 300" width="290" height="290" aria-label="Lingkaran satuan interaktif"></svg>
+            <div id="labQuadInfo" style="font-size:13.5px;font-weight:800;color:#334155;"></div>
+          </div>
+          <div class="lab-canvas-box" style="width:100%;">
+            <svg id="labWaveSvg" viewBox="0 0 560 270" width="100%" style="max-height:290px;" aria-label="Grafik sinus dan cosinus interaktif"></svg>
+            <div style="font-size:12.5px;font-weight:700;color:#475569;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+              <span style="color:#059669;">● sin θ (garis hijau)</span>
+              <span style="color:#2563EB;">● cos θ (garis biru)</span>
+              <span style="color:#EA580C;">● tan θ (garis singgung x = 1)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-readouts">
+          <div class="readout-tile r-sin"><div class="r-label">sin θ (y)</div><div class="r-val tabular" id="labSinVal">0.500</div></div>
+          <div class="readout-tile r-cos"><div class="r-label">cos θ (x)</div><div class="r-val tabular" id="labCosVal">0.866</div></div>
+          <div class="readout-tile r-tan"><div class="r-label">tan θ (y/x)</div><div class="r-val tabular" id="labTanVal">0.577</div></div>
+          <div class="readout-tile r-rad"><div class="r-label">Radian</div><div class="r-val tabular" id="labRadVal">π/6 (0.52)</div></div>
+        </div>
+
+        <div class="lab-slider-wrap">
+          <label for="labAngleSlider">Sudut θ: <span id="labAngleText" class="tabular" style="color:#6D28D9;font-size:18px;">30°</span></label>
+          <input type="range" id="labAngleSlider" class="lab-slider" min="0" max="360" step="1" value="30" />
+          <button type="button" class="btn-block btn-lab-sweep" id="btnLabSweep">Putar Otomatis</button>
+        </div>
+
+        <div class="lab-snaps" id="labSnaps"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button type="button" class="btn-block btn-modal-close" id="btnCloseLab">Tutup Lab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       BAGIAN 1: DATA YANG MUDAH DISESUAIKAN OLEH GURU
+       Ubah isi array TABLES, ROLES, SESSIONS, dan CHALLENGES sesuai topik
+       dan kebutuhan kelas Anda tanpa perlu mengubah logika tampilan.
+       ===================================================================== */
+
+    // 4 Meja Sudut Pandang Utama
+    const TABLES = [
+      {
+        id: 'A',
+        code: 'Meja A',
+        name: 'Segitiga & Geometri Ruang',
+        lens: 'Rasio panjang sisi (depan, samping, miring) dan bangun nyata seperti tangga, menara, serta bayangan.',
+        weakness: 'Terikat pada segitiga siku-siku dan sudut lancip (0° < θ < 90°); kesulitan memaknai sudut negatif atau lebih dari 180°.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 19 20 19 4 5 4 19"></polygon><path d="M4 15h4v4"></path></svg>'
+      },
+      {
+        id: 'B',
+        code: 'Meja B',
+        name: 'Lingkaran Satuan & Koordinat',
+        lens: 'Posisi titik P(x, y) pada lingkaran berjari-jari 1 dengan x = cos θ, y = sin θ, serta tanda berdasarkan kuadran.',
+        weakness: 'Abstrak bagi siswa pemula karena titik putar tak lagi terasa seperti panjang fisik sebuah sisi segitiga.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="12" x2="18.2" y2="7.5"></line><line x1="18.2" y1="7.5" x2="18.2" y2="12"></line><line x1="2" y1="12" x2="22" y2="12" opacity="0.5"></line></svg>'
+      },
+      {
+        id: 'C',
+        code: 'Meja C',
+        name: 'Aljabar & Identitas',
+        lens: 'Manipulasi simbol, rumus ekuivalen, substitusi, dan pembuktian umum untuk semua nilai θ yang memenuhi domain.',
+        weakness: 'Rawan lupa syarat domain (mis. pembagian dengan nol) dan terjebak manipulasi mekanis tanpa makna visual.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h4l3 10 3-10h4"></path><line x1="4" y1="19" x2="20" y2="19"></line></svg>'
+      },
+      {
+        id: 'D',
+        code: 'Meja D',
+        name: 'Gelombang & Simulasi Visual',
+        lens: 'Pola periodik, amplitudo, simetri, asimtot, dan pergeseran grafik fungsi y = sin x, cos x, tan x terhadap waktu/sudut.',
+        weakness: 'Terlalu fokus pada bentuk kurva menyeluruh sehingga sering melupakan bukti eksak maupun asal-usul geometri.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.2-6 4.4-6 6.6 0s4.4 6 6.6 0 4.4-6 6.6 0"></path></svg>'
+      }
+    ];
+
+    // 4 Peran Kartu Giliran di Setiap Meja
+    const ROLES = [
+      {
+        id: 'opening',
+        label: 'Pembuka Klaim',
+        cls: 'role-opening',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>'
+      },
+      {
+        id: 'definition',
+        label: 'Penjaga Definisi',
+        cls: 'role-definition',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
+      },
+      {
+        id: 'rebuttal',
+        label: 'Penyanggah Lintas-Meja',
+        cls: 'role-rebuttal',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>'
+      },
+      {
+        id: 'synthesis',
+        label: 'Penutup & Sintesis',
+        cls: 'role-synthesis',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"></path></svg>'
+      }
+    ];
+
+    // 6 Sesi Konflik Konsep Trigonometri SMA
+    // Silakan ubah teks pemantik, klaim meja, atau jebakan sesuai RPP kelas.
+    const SESSIONS = [
+      {
+        id: 's1',
+        num: 'Sesi 1',
+        shortLabel: 'Sudut Tumpul',
+        topic: 'Perbandingan Segitiga vs Lingkaran Satuan',
+        color: '#D9463E',
+        gradient: 'linear-gradient(135deg, #E04F3E, #B91C1C)',
+        glow: 'rgba(224, 79, 62, 0.35)',
+        labAngle: 120,
+        diagramType: 'triangle-vs-circle',
+        diagramCaption: 'Segitiga siku-siku berhenti di 90°, lingkaran satuan berlanjut ke 120°',
+        title: 'Bolehkah sin 120° Ada Jika Sudut Siku-siku Maksimal 90°?',
+        pemantik: '“Di dalam segitiga siku-siku, sudut lancip tak mungkin 120°. Jadi, apakah nilai sin 120° = ½√3 itu makna nyata atau sekadar angka buatan?”',
+        jebakan: 'Siswa sering memaksa definisi “depan/miring” pada sudut tumpul lalu bingung mencari sisi depan dari sudut 120° di dalam segitiga siku-siku. Nilai sinus tetap ada karena matematikawan memperluas definisi dari panjang sisi ke koordinat lingkaran satuan.',
+        batasBerlaku: 'Batas berlaku: Rasio depan/samping/miring berlaku ketat untuk 0° < θ < 90°. Untuk θ ≥ 90° atau θ ≤ 0°, definisi resmi beralih ke P(cos θ, sin θ) pada lingkaran satuan.',
+        claims: {
+          A: 'Dalam segitiga siku-siku, 120° memang tidak muat; tetapi kita bisa memakai sudut pelurus 60° di luar segitiga untuk membaca proyeksi tinggi.',
+          B: 'Titik putar 120° tetap berdiri kokoh di Kuadran II dengan koordinat (−½, ½√3), sehingga sin 120° = y = ½√3 adalah fakta posisi.',
+          C: 'Aturan aljabar sin(180° − θ) = sin θ menjaga konsistensi rumus tanpa peduli bentuk gambar segitiganya.',
+          D: 'Kurva gelombang y = sin x mengalir mulus melewati 90° dan 120° tanpa patahan; memotong grafik di 90° justru merusak sifat periodik.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Pertahankan mengapa aturan depan/miring adalah pintu masuk paling masuk akal bagi manusia untuk memahami trigonometri.',
+            definition: 'Tegaskan syarat mutlak segitiga siku-siku (jumlah sudut 180°, satu sudut sudah 90°) sebelum mendefinisikan sisi depan.',
+            rebuttal: 'Tantang Meja B: Jika semua siswa hanya diberi titik koordinat (x, y), apakah mereka masih tahu mengapa sisi miring disebut pembagi?',
+            synthesis: 'Rumuskan jembatan dari segitiga lancip ke proyeksi tinggi pada sudut tumpul 120°.'
+          },
+          B: {
+            opening: 'Buktikan bahwa sin 120° = y memiliki arti geometris yang nyata meskipun tanpa segitiga siku-siku dengan sudut 120°.',
+            definition: 'Perjelas definisi jari-jari r = 1 sebagai panjang selalu positif (+1), sehingga tanda negatif hanya milik koordinat x.',
+            rebuttal: 'Tantang Meja A: Mengapa definisi lama harus melarang 120°, padahal jarum jam dan kincir ria jelas bisa berputar 120°?',
+            synthesis: 'Satukan pandangan bahwa segitiga siku-siku adalah kasus khusus dari lingkaran satuan di Kuadran I.'
+          },
+          C: {
+            opening: 'Jelaskan bagaimana perluasan aturan sin(180° − θ) = sin θ membuat perhitungan sudut tumpul tetap konsisten.',
+            definition: 'Sebutkan bahwa definisi rasio y/r tetap sah secara aljabar selama r ≠ 0 dan tak mengharuskan θ < 90°.',
+            rebuttal: 'Tantang Meja D: Kurva yang mulus secara visual belum tentu bukti eksak — bagaimana rumus memastikan sin 120° = sin 60°?',
+            synthesis: 'Simpulkan satu aturan simbolik yang menyatukan sudut lancip dan tumpul.'
+          },
+          D: {
+            opening: 'Tunjukkan bahwa jika sin berhenti di 90°, banyak fenomena alam seperti ayunan dan suara tidak bisa dimodelkan.',
+            definition: 'Jelaskan sifat kontinuitas dan simetri sumbu x = 90° yang mengaitkan 60° dan 120° pada ketinggian gelombang yang sama.',
+            rebuttal: 'Tantang Meja A: Gambar segitiga di papan hanya satu foto diam, sedangkan sudut 120° adalah bagian dari gerak kontinu.',
+            synthesis: 'Rangkum bagaimana grafik memperlihatkan hubungan lancip–tumpul dalam sekali pandang.'
+          }
+        }
+      },
+      {
+        id: 's2',
+        num: 'Sesi 2',
+        shortLabel: 'Tanda Kuadran',
+        topic: 'Kuadran & Sudut Berelasi',
+        color: '#0D9488',
+        gradient: 'linear-gradient(135deg, #0D9488, #0F766E)',
+        glow: 'rgba(13, 148, 136, 0.35)',
+        labAngle: 150,
+        diagramType: 'quadrant-signs',
+        diagramCaption: 'Titik 30° dan 150° punya tinggi y sama, tetapi x berlawanan tanda',
+        title: 'Mengapa sin 150° Positif, Tetapi cos 150° Negatif?',
+        pemantik: '“Keduanya berada di sudut yang sama persis (150°, Kuadran II). Kalau sama-sama dihitung dari sudut acuan 30°, mengapa hanya cosinus yang berubah tanda menjadi minus?”',
+        jebakan: 'Hafalan jembatan keledai seperti “Semua–Sinta–Tangan–Kosong” sering membuat siswa mengira tanda positif/negatif adalah aturan magis acak, bukan akibat langsung dari letak koordinat sumbu x dan sumbu y.',
+        batasBerlaku: 'Batas berlaku: Tanda (+/−) ditentukan oleh sumbu Kartesius (cos = x, sin = y, tan = y/x). Nilai absolutnya ditentukan oleh sudut acuan ke sumbu-X.',
+        claims: {
+          A: 'Sudut 150° membentuk segitiga referensi 30° di kiri sumbu-Y, sehingga panjang alas fisiknya tetap ½√3, tetapi arahnya ke kiri.',
+          B: 'Di Kuadran II, setiap titik pasti berkoordinat (−, +). Karena cos membaca x dan sin membaca y, tandanya otomatis (−) dan (+).',
+          C: 'Rumus sudut berelasi cos(180° − θ) = −cos θ dan sin(180° − θ) = sin θ berasal dari sifat pencerminan terhadap sumbu-Y: (x, y) → (−x, y).',
+          D: 'Grafik cos x sudah menyeberangi sumbu nol ke bawah sejak 90°, sedangkan grafik sin x masih berada di atas sumbu sampai 180°.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Jelaskan mengapa panjang sisi segitiga tak pernah negatif, tetapi arah proyeksi datar bisa ke kiri.',
+            definition: 'Bedakan antara “jarak” (selalu ≥ 0) dan “perpindahan berarah” (boleh negatif) saat membahas 150°.',
+            rebuttal: 'Tantang Meja C: Jika siswa cuma menghafal rumus sin(180°−θ), apa bahayanya saat mereka lupa mengganti tanda untuk cos dan tan?',
+            synthesis: 'Tunjukkan cara memakai sudut acuan 30° dengan aman tanpa mengorbankan makna tanda.'
+          },
+          B: {
+            opening: 'Buktikan tanda Kuadran II langsung dari sumbu Kartesius tanpa memakai hafalan jembatan keledai.',
+            definition: 'Kaitkan tanda tan 150° = y/x = (+)/(−) = (−) agar siswa paham bahwa tanda tan bukan hafalan terpisah.',
+            rebuttal: 'Tantang Meja D: Sebelum melihat gelombang penuh, bukankah membaca posisi kiri-kanan dan atas-bawah titik jauh lebih cepat?',
+            synthesis: 'Berikan aturan koordinat 1 kalimat yang menggantikan semua hafalan ASTC.'
+          },
+          C: {
+            opening: 'Turunkan hubungan 150° = 180° − 30° menggunakan pencerminan aljabar (x, y) → (−x, y).',
+            definition: 'Tunjukkan mengapa memilih sumbu acuan 90°/270° justru menukar sin ↔ cos, berbeda dengan acuan 180°/360°.',
+            rebuttal: 'Tantang Meja B: Apa bukti aljabar bahwa sin 150° tidak sedikit pun berbeda dari sin 30° selain melihat gambar?',
+            synthesis: 'Rangkum perbedaan memakai acuan horizontal (180°/360°) vs vertikal (90°/270°).'
+          },
+          D: {
+            opening: 'Bandingkan posisi titik 150° pada kurva y = sin x (masih di bukit atas) dan y = cos x (sudah di lembah bawah).',
+            definition: 'Jelaskan bahwa gelombang cos sebenarnya adalah gelombang sin yang digeser 90° ke kiri.',
+            rebuttal: 'Tantang Meja A: Apakah segitiga referensi bisa menjelaskan mengapa sin x tetap positif di seluruh rentang 0° sampai 180° sejelas grafik?',
+            synthesis: 'Sintesis cara membaca tanda kuadran dari puncak dan lembah gelombang.'
+          }
+        }
+      },
+      {
+        id: 's3',
+        num: 'Sesi 3',
+        shortLabel: 'tan 90° & Nol',
+        topic: 'Nilai Tak Terdefinisi & Asimtot',
+        color: '#4F46E5',
+        gradient: 'linear-gradient(135deg, #4F46E5, #3730A3)',
+        glow: 'rgba(79, 70, 229, 0.35)',
+        labAngle: 90,
+        diagramType: 'tan-asymptote',
+        diagramCaption: 'Garis singgung x = 1 dan sinar sudut 90° sejajar — tak pernah berpotongan',
+        title: 'Mengapa tan 90° Disebut “Tak Terdefinisi”, Bukan “Tak Hingga”?',
+        pemantik: '“Saat sudut mendekati 90° (seperti 89,9°), nilai tan melonjak sangat besar. Mengapa buku melarang kita menulis tan 90° = ∞ begitu saja?”',
+        jebakan: 'Kalkulator menampilkan “Math Error”, sementara sebagian catatan menuliskan “tan 90° = ∞”. Dari kiri (89,9°) nilainya menuju +∞, tetapi dari kanan (90,1°) nilainya langsung jatuh ke −∞!',
+        batasBerlaku: 'Batas berlaku: tan θ = sin θ / cos θ hanya terdefinisi bila cos θ ≠ 0, yaitu θ ≠ 90° + k·180°. Simbol ∞ bukan bilangan real yang bisa dimasukkan ke operasi aljabar.',
+        claims: {
+          A: 'Jika segitiga siku-siku dipaksa punya sudut 90° lagi, dua garis menjadi sejajar sehingga sisi depan tidak pernah tertutup menjadi segitiga.',
+          B: 'Pada titik 90° yaitu P(0, 1), kemiringan garis y/x = 1/0 mustahil dihitung; garis jari-jari juga sejajar dengan garis singgung x = 1.',
+          C: 'Dalam sistem bilangan real, tidak ada satu pun angka k yang memenuhi 0 × k = 1, sehingga 1/0 tidak boleh disamakan dengan satu angka pun.',
+          D: 'Grafik y = tan x di x = 90° terbelah menjadi asimtot tegak: menuju +∞ dari kiri dan −∞ dari kanan, jadi tak punya satu nilai tunggal.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Gambarkan nasib sebuah tangga yang ditegakkan tepat 90° terhadap dinding — mengapa rasio tinggi/alasnya runtuh?',
+            definition: 'Tegaskan bahwa kemiringan (gradien) garis vertikal memang tidak terdefinisi karena Δx = 0.',
+            rebuttal: 'Tantang Meja C: Bagi siswa SMA, mengapa penjelasan “dua garis sejajar tak bertemu” lebih jujur dibanding simbol 1/0?',
+            synthesis: 'Hubungkan gagalnya pembentukan segitiga tertutup dengan tidak adanya nilai tan 90°.'
+          },
+          B: {
+            opening: 'Gunakan titik (0, 1) dan garis singgung x = 1 untuk menunjukkan mengapa tidak ada titik potong di 90°.',
+            definition: 'Tunjukkan bahwa tan θ secara geometris adalah jarak potong pada garis x = 1, bukan sekadar hafalan sin/cos.',
+            rebuttal: 'Tantang Meja D: Kurva asimtot di layar terlihat seolah “bertahan” mendekati ∞, padahal di 90° persis titiknya benar-benar kosong.',
+            synthesis: 'Simpulkan makna tak terdefinisi sebagai tidak adanya koordinat potong.'
+          },
+          C: {
+            opening: 'Buktikan lewat kebalikan perkalian: jika 1/0 = ∞ dianggap bilangan, maka 0 × ∞ = 1 merusak seluruh aturan aljabar.',
+            definition: 'Bedakan dengan tegas antara “tak terdefinisi” (pembagian 1/0) dan “tak tentu” (bentuk 0/0).',
+            rebuttal: 'Tantang Meja A & D: Apakah mengatakan tan 90° = +∞ melanggar fakta bahwa tan 90,01° justru negatif sangat besar?',
+            synthesis: 'Tetapkan syarat domain resmi tan θ: θ ≠ 90° + k·180°.'
+          },
+          D: {
+            opening: 'Perlihatkan lompatan ekstrem grafik tan x dari +∞ (sisi kiri 89,9°) ke −∞ (sisi kanan 90,1°).',
+            definition: 'Jelaskan arti garis putus-putus asimtot tegak: batas yang boleh didekati sedekat mungkin, tetapi tidak pernah disentuh.',
+            rebuttal: 'Tantang Meja C: Tanpa grafik, siswa sulit memahami mengapa nilai “membesar” tiba-tiba berubah menjadi “sangat negatif” sesudah 90°.',
+            synthesis: 'Rangkum perbedaan perilaku mendekati batas (limit) dan nilai tepat di titik 90°.'
+          }
+        }
+      },
+      {
+        id: 's4',
+        num: 'Sesi 4',
+        shortLabel: 'Radian vs Derajat',
+        topic: 'Satuan Sudut & Panjang Busur',
+        color: '#E11D48',
+        gradient: 'linear-gradient(135deg, #E11D48, #BE123C)',
+        glow: 'rgba(225, 29, 72, 0.35)',
+        labAngle: 57,
+        diagramType: 'radian-degree',
+        diagramCaption: '1 radian terjadi saat panjang busur s tepat sama dengan jari-jari r (≈ 57,3°)',
+        title: 'Apakah sin 30 Sama dengan sin 30° — Mengapa Kita Butuh Radian?',
+        pemantik: '“Mengapa di kalkulator saintifik salah memilih mode DEG dan RAD menghancurkan semua jawaban? Jika 360° sudah sangat nyaman dipakai sejak SD, mengapa matematika memaksa kita memakai radian?”',
+        jebakan: 'Angka 30 tanpa lambang derajat dianggap 30 radian (± 1.718,9° ≈ hampir 5 putaran!), bukan 30°. Selain itu, siswa sering mengira π itu selalu 180°, padahal π tetap 3,14159… dan yang setara 180° adalah π radian.',
+        batasBerlaku: 'Batas berlaku: π ≈ 3,1416 adalah bilangan murni (bukan derajat). Konversi π rad = 180° berasal dari rasio keliling setengah lingkaran s/r = πr/r = π.',
+        claims: {
+          A: 'Derajat sangat praktis untuk arsitek dan tukang bangunan karena 360 mudah dibagi 2, 3, 4, 5, 6, 8, 9, 10, dan 12 tanpa pecahan.',
+          B: '1 radian lahir secara alami dari lingkaran itu sendiri: sudut saat panjang busur s tepat sama dengan panjang jari-jari r (tanpa angka buatan 360).',
+          C: 'Radian membuat rumus panjang busur (s = rθ), luas juring (½r²θ), dan kalkulus (turunan sin x = cos x) bebas dari faktor pengali π/180.',
+          D: 'Pada grafik fungsi f(x) = sin x, sumbu-x dan sumbu-y baru sebanding skalanya (kemiringan awal tepat 1) jika x memakai radian.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Bela kepraktisan 360° dalam kehidupan nyata (kompas, sudut siku-siku 90°, potongan pizza, kemiringan atap).',
+            definition: 'Tunjukkan bahwa angka 360 adalah kesepakatan budaya kuno, tetapi tetap sah dan konsisten untuk pengukuran ruang.',
+            rebuttal: 'Tantang Meja C: Jika siswa masih kelas X belum belajar kalkulus, apakah langsung memaksa π/6 lebih membingungkan daripada 30°?',
+            synthesis: 'Tentukan kapan derajat paling tepat dipakai dan kapan kita harus beralih ke radian.'
+          },
+          B: {
+            opening: 'Peragakan makna fisik 1 radian ≈ 57,3° memakai perbandingan panjang busur dan jari-jari lingkaran.',
+            definition: 'Luruskan miskonsepsi terbesar: π bukan 180°, melainkan π radian sama dengan 180°.',
+            rebuttal: 'Tantang Meja A: Mengapa satuan bumi kita harus 360, bukan 100 atau 500? Radian justru bebas dari angka pilihan manusia.',
+            synthesis: 'Rumuskan definisi tunggal θ = s / r sebagai jembatan antara derajat dan radian.'
+          },
+          C: {
+            opening: 'Bandingkan rumus sederhana s = rθ (radian) dengan rumus panjang s = (θ/360°)·2πr (derajat).',
+            definition: 'Jelaskan mengapa radian adalah besaran tak berdimensi (panjang dibagi panjang), sehingga aman dipakai dalam persamaan fisika & kalkulus.',
+            rebuttal: 'Tantang Meja D: Selain skala gambar yang rapi, apa kerugian aljabar jika kita menulis sin 30 tanpa simbol derajat?',
+            synthesis: 'Berikan aturan penulisan tegas agar tidak tertukar antara sin 30 dan sin 30°.'
+          },
+          D: {
+            opening: 'Bandingkan kelandaian awal grafik sin(x) pada sumbu 0–360° (sangat pipih) vs sumbu 0–2π rad (proporsional 45°).',
+            definition: 'Tunjukkan posisi sin 30 rad pada gelombang: ia melompat hampir 5 gelombang penuh dan nilainya negatif (−0,988)!',
+            rebuttal: 'Tantang Meja A: Bagaimana kita bisa menggambar panjang gelombang suara dan sumbu waktu dengan satuan derajat?',
+            synthesis: 'Sintesis alasan visual mengapa fungsi trigonometri modern memakai radian.'
+          }
+        }
+      },
+      {
+        id: 's5',
+        num: 'Sesi 5',
+        shortLabel: 'Identitas Pythagoras',
+        topic: 'Identitas Universal & Domain',
+        color: '#D97706',
+        gradient: 'linear-gradient(135deg, #D97706, #B45309)',
+        glow: 'rgba(217, 119, 6, 0.35)',
+        labAngle: 225,
+        diagramType: 'identity-circle',
+        diagramCaption: 'x² + y² = 1 selalu bernilai 1 di semua kuadran karena kuadrat menghilangkan tanda minus',
+        title: 'Benarkah Identitas sin²θ + cos²θ = 1 Berlaku Tanpa Pengecualian?',
+        pemantik: '“Kalau sin²θ + cos²θ = 1 benar untuk semua sudut, mengapa rumus turunannya (1 + tan²θ = sec²θ) justru rusak dan gagal saat θ = 90°?”',
+        jebakan: 'Siswa membagi kedua ruas sin²θ + cos²θ = 1 dengan cos²θ secara otomatis tanpa memeriksa syarat cos θ ≠ 0. Setiap operasi pembagian berpotensi membuang titik domain tertentu.',
+        batasBerlaku: 'Batas berlaku: sin²θ + cos²θ = 1 berlaku untuk SEMUA θ ∈ ℝ. Turunan 1 + tan²θ = sec²θ hanya berlaku bila cos θ ≠ 0, dan 1 + cot²θ = csc²θ hanya bila sin θ ≠ 0.',
+        claims: {
+          A: 'Pythagoras a² + b² = c² aslinya untuk sisi segitiga siku-siku positif, jadi perlu alasan ekstra mengapa tetap benar di sudut 225°.',
+          B: 'Persamaan lingkaran satuan x² + y² = 1 tidak peduli kuadran: titik negatif seperti (−½√2)² tetap menghasilkan +½.',
+          C: 'Membagi persamaan dengan cos²θ menyelundupkan syarat tersembunyi cos θ ≠ 0; identitas turunan hanya sah pada domain yang tersisa.',
+          D: 'Jika kita menjumlahkan tinggi kurva y = sin²x dan y = cos²x di setiap x, puncaknya selalu pas saling mengisi menjadi garis datar y = 1.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Tunjukkan asal usul identitas dari teorema Pythagoras pada segitiga siku-siku dengan sisi miring c = 1.',
+            definition: 'Tegaskan bahwa membagi (a/c)² + (b/c)² = 1 hanya memerlukan c ≠ 0, tetapi gambar segitiganya tetap butuh sudut lancip.',
+            rebuttal: 'Tantang Meja C: Jika membuktikan identitas hanya dengan manipulasi simbol, bagaimana cara meyakinkan diri tidak ada salah hitung?',
+            synthesis: 'Sambungkan teorema Pythagoras klasik dengan versi identitas trigonometri.'
+          },
+          B: {
+            opening: 'Gunakan titik (−½√2, −½√2) di Kuadran III untuk membuktikan kuadrat tanda minus tetap menghasilkan jumlah 1.',
+            definition: 'Tunjukkan bahwa jarak titik ke pusat selalu √(x² + y²) = 1 tanpa syarat apa pun pada θ.',
+            rebuttal: 'Tantang Meja A: Tidak seperti rumus segitiga yang macet di 90° dan 225°, lingkaran satuan membuktikannya sekaligus di semua titik.',
+            synthesis: 'Rumuskan x² + y² = 1 sebagai payung universal identitas Pythagoras.'
+          },
+          C: {
+            opening: 'Bongkar mengapa membagi sin²θ + cos²θ = 1 dengan cos²θ langsung menciptakan “lubang domain” di θ = 90° dan 270°.',
+            definition: 'Jelaskan beda “persamaan bersyarat” (mis. sin x = ½) dan “identitas” (benar untuk semua x dalam domain definisinya).',
+            rebuttal: 'Tantang Meja B: Bukankah menulis sec²θ − tan²θ = 1 di 90° adalah kesalahan meskipun kedua titik terlihat sama?',
+            synthesis: 'Buat daftar domain wajib untuk ketiga bentuk identitas Pythagoras.'
+          },
+          D: {
+            opening: 'Perlihatkan keajaiban dua gelombang sin²x dan cos²x yang selalu berosilasi antara 0 dan 1 namun berjumlah konstan y = 1.',
+            definition: 'Jelaskan mengapa grafik sin²x dan cos²x memiliki periode setengahnya (180°/π), bukan 360°.',
+            rebuttal: 'Tantang Meja C: Pada grafik 1 + tan²x vs sec²x, keduanya berimpit sempurna di mana-mana kecuali di garis putus-putus asimtot.',
+            synthesis: 'Simpulkan makna visual saling melengkapi antara energi sinus dan cosinus.'
+          }
+        }
+      },
+      {
+        id: 's6',
+        num: 'Sesi 6',
+        shortLabel: 'Ambigu SSA',
+        topic: 'Aturan Sinus & Kasus Dua Segitiga',
+        color: '#059669',
+        gradient: 'linear-gradient(135deg, #059669, #047857)',
+        glow: 'rgba(5, 150, 105, 0.35)',
+        labAngle: 30,
+        diagramType: 'ambiguous-ssa',
+        diagramCaption: 'Busur berjari-jari a bisa memotong garis alas di DUA titik berbeda (B₁ dan B₂)',
+        title: 'Diketahui Dua Sisi & Satu Sudut (SSA): Mengapa Bisa Muncul Dua Segitiga?',
+        pemantik: '“Kalau diketahui sudut A = 30°, sisi b = 10, dan sisi a = 6, rumus Aturan Sinus memberi sin B ≈ 0,833. Apakah jawabannya cuma 56,4°, atau ada segitiga kedua yang sah?”',
+        jebakan: 'Kalkulator hanya menampilkan satu nilai arcsin (sudut lancip 56,4°), padahal pelurusnya 180° − 56,4° = 123,6° juga memenuhi 30° + 123,6° = 153,6° < 180°! Dua segitiga berbeda sama-sama benar.',
+        batasBerlaku: 'Batas berlaku: Pada kasus SSA dengan sudut lancip A dan tinggi h = b·sin A, jika h < a < b maka terbentuk 2 segitiga; jika a < h maka 0 segitiga; jika a = h atau a ≥ b maka tepat 1 segitiga.',
+        claims: {
+          A: 'Bayangkan jangka sepanjang a = 6 diputar dari puncak C: jika lebih panjang dari tinggi h = 5 tapi lebih pendek dari b = 10, jangka memotong alas di dua tempat!',
+          B: 'Nilai sin B = 0,833 memiliki dua posisi pada lingkaran satuan (Kuadran I dan II) karena garis horizontal y = 0,833 memotong lingkaran di dua titik.',
+          C: 'Fungsi kebalikan sin⁻¹ pada kalkulator dibatasi hanya mengembalikan sudut [−90°, 90°], sehingga kita wajib memeriksa pelurus 180° − B secara manual.',
+          D: 'Tarik garis mendatar y = 0,833 pada grafik gelombang y = sin x antara 0° dan 180°: pasti terdapat tepat dua titik potong simetris.'
+        },
+        rolePrompts: {
+          A: {
+            opening: 'Peragakan dengan jangka/penggaris mengapa sisi a = 6 bisa “mengayun” ke kiri (segitiga tumpul) atau ke kanan (segitiga lancip).',
+            definition: 'Tunjukkan kapan jumlah segitiga langsung berubah menjadi 0 (a terlalu pendek, menggantung di udara) atau 1 (a = h siku-siku).',
+            rebuttal: 'Tantang Meja C: Mengapa bergantung hanya pada kalkulator sering membuat siswa melupakan segitiga kedua yang jelas terlihat oleh jangka?',
+            synthesis: 'Rumuskan syarat geometri h < a < b sebagai cek cepat tanpa menebak.'
+          },
+          B: {
+            opening: 'Buktikan dari lingkaran satuan mengapa satu nilai sinus positif selalu menyembunyikan pasangan sudut (θ dan 180° − θ).',
+            definition: 'Bandingkan dengan Aturan Cosinus: nilai cosinus dalam rentang 0°–180° unik satu-satu, sehingga tidak pernah menimbulkan dua sudut.',
+            rebuttal: 'Tantang Meja A: Lingkaran satuan menjelaskan bukan hanya kasus 2 segitiga, tapi mengapa nilai sin B > 1 langsung mustahil (0 segitiga).',
+            synthesis: 'Hubungkan ketinggian titik y pada lingkaran dengan kelayakan dua sudut segitiga.'
+          },
+          C: {
+            opening: 'Jelaskan mengapa tombol arcsin/sin⁻¹ di kalkulator sengaja memotong daerah hasil ke −90° sampai 90°.',
+            definition: 'Uji syarat jumlah sudut segitiga: A + B₂ < 180° harus dicek ulang setiap kali kita mengajukan sudut pelurus 180° − B₁.',
+            rebuttal: 'Tantang Meja D: Kurva memberi dua nilai B, namun hanya tes aljabar A + B < 180° yang memastikan keduanya sah dalam satu segitiga.',
+            synthesis: 'Buat langkah baku 3 cek Aturan Sinus agar tidak pernah kehilangan solusi.'
+          },
+          D: {
+            opening: 'Gambarkan satu bukit gelombang sin x (0°–180°) yang dipotong garis datar y = sin B: dua solusi tampak gamblang.',
+            definition: 'Tunjukkan puncak gelombang di 90° sebagai batas tepat 1 segitiga (siku-siku), dan di atas y = 1 sebagai wilayah tanpa segitiga.',
+            rebuttal: 'Tantang Meja B: Melihat simetri bukit y = sin x antara 0° dan 180° langsung membedakan kasus 0, 1, dan 2 solusi bagi semua siswa.',
+            synthesis: 'Rangkum ketiga skenario (0, 1, 2 segitiga) menggunakan tinggi garis potong pada gelombang.'
+          }
+        }
+      }
+    ];
+
+    // 10 Kartu Tantangan / Interupsi (minimal 8)
+    // Warna bergantian: c-magenta, c-yellow, c-cyan, c-lime
+    const CHALLENGES = [
+      {
+        id: 'c1',
+        tag: 'Kasus Ekstrem',
+        colorCls: 'c-magenta',
+        headerGrad: 'linear-gradient(135deg, #DB2777, #9D174D)',
+        title: 'Uji Sudut 0° & 90°',
+        prompt: 'Apakah argumen meja kalian masih bertahan jika sudutnya tepat θ = 0° atau θ = 90°?',
+        math: 'sin 0° = 0 · cos 0° = 1 · tan 90° = tak terdefinisi',
+        question: 'Sisi mana yang menghilang menjadi nol? Apakah rumus kalian melakukan pembagian dengan nol?',
+        tip: 'Minta pembicara menunjuk langsung apakah gambarnya runtuh menjadi garis datar atau garis tegak.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+      },
+      {
+        id: 'c2',
+        tag: 'Kasus Ekstrem',
+        colorCls: 'c-yellow',
+        headerGrad: 'linear-gradient(135deg, #D97706, #A16207)',
+        title: 'Uji Sudut 180° & 270°',
+        prompt: 'Coba terapkan klaim kalian pada sudut 180° atau 270° — bagian mana yang berubah tanda menjadi negatif?',
+        math: 'cos 180° = −1 · sin 270° = −1 · tan 180° = 0',
+        question: 'Apakah tanda minus itu berarti “panjang negatif” atau “arah berlawanan”?',
+        tip: 'Cocok dipakai ketika Meja A terlalu yakin semua nilai rasio harus positif.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18M3 12h18"></path></svg>'
+      },
+      {
+        id: 'c3',
+        tag: 'Contoh Penyangkal',
+        colorCls: 'c-cyan',
+        headerGrad: 'linear-gradient(135deg, #0891B2, #155E75)',
+        title: 'Counterexample Segitiga Tumpul',
+        prompt: 'Buat satu contoh segitiga tumpul yang mematahkan atau membatasi aturan yang baru saja kalian klaim!',
+        math: 'Misal: ΔABC dengan ∠A = 30°, b = 10, a = 6 → ∠B₁ = 56,4° atau ∠B₂ = 123,6°',
+        question: 'Jika ada dua kemungkinan sudut, mana yang seharusnya disebut “jawaban”? Apakah keduanya?',
+        tip: 'Arahkan kelas untuk mengecek syarat jumlah sudut < 180° di papan.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 18 21 18 7 6 3 18"></polygon></svg>'
+      },
+      {
+        id: 'c4',
+        tag: 'Jebakan Satuan',
+        colorCls: 'c-lime',
+        headerGrad: 'linear-gradient(135deg, #65A30D, #3F6212)',
+        title: 'Radian vs Derajat',
+        prompt: 'Seseorang mengetik sin(30) di kalkulator mode RAD lalu mengklaim sin 30 = −0,988. Siapa yang salah?',
+        math: 'sin(30°) = +0,500   ≠   sin(30 rad) ≈ −0,988',
+        question: 'Mengapa menuliskan lambang derajat (°) adalah kewajiban hukum dalam matematika?',
+        tip: 'Buka Lab Trigonometri sebentar untuk menunjukkan beda letak 30° dan 30 rad.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"></path><path d="M12 12l7-7"></path><path d="M16 4h4v4"></path></svg>'
+      },
+      {
+        id: 'c5',
+        tag: 'Batas Analogi',
+        colorCls: 'c-magenta',
+        headerGrad: 'linear-gradient(135deg, #DB2777, #9D174D)',
+        title: 'Batas Analogi Tangga & Bayangan',
+        prompt: 'Analogi tangga bersandar di dinding sangat enak didengar. Kapan analogi itu berhenti bekerja dan justru menyesatkan?',
+        math: 'θ ≤ 0° · θ ≥ 90° · sudut negatif (−45°)',
+        question: 'Bisakah panjang bayangan pohon menjelaskan nilai cos 120° = −½?',
+        tip: 'Ingatkan siswa: analogi membantu intuisi awal, definisi formal menjaga kebenaran umum.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><path d="M6 20L16 4"></path><path d="M16 20V4"></path></svg>'
+      },
+      {
+        id: 'c6',
+        tag: 'Uji Identitas',
+        colorCls: 'c-yellow',
+        headerGrad: 'linear-gradient(135deg, #D97706, #A16207)',
+        title: 'Jebakan Pembagian Nol',
+        prompt: 'Jika identitas dibagi dengan sin θ, titik sudut mana saja yang diam-diam kalian bunuh dari domain?',
+        math: 'sin θ = 0  ⇒  θ = 0°, 180°, 360°, … (k·180°)',
+        question: 'Mengapa langkah “coret sin θ di kedua ruas” sering menghilangkan akar persamaan yang sah?',
+        tip: 'Tulis contoh cepat di papan: sin x · cos x = sin x jangan asal dicoret!',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="18.4" x2="18.4" y2="5.6"></line></svg>'
+      },
+      {
+        id: 'c7',
+        tag: 'Uji Grafik',
+        colorCls: 'c-cyan',
+        headerGrad: 'linear-gradient(135deg, #0891B2, #155E75)',
+        title: 'Beda 2 sin(x) vs sin(2x)',
+        prompt: 'Dua fungsi sama-sama mengandung angka 2. Mana yang menaikkan tinggi gelombang, dan mana yang mempercepat putarannya?',
+        math: 'y = 2 sin(x) : Amplitudo 2, Periode 360°   |   y = sin(2x) : Amplitudo 1, Periode 180°',
+        question: 'Berikan satu analogi nyata (suara/ayunan) untuk membedakan keduanya!',
+        tip: 'Suara lebih keras = amplitudo; nada lebih cepat/tinggi = frekuensi/periode.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"></path><path d="M2 12c1-4 2-4 3 0s2 4 3 0 2-4 3 0" opacity="0.45"></path></svg>'
+      },
+      {
+        id: 'c8',
+        tag: 'Sudut Negatif',
+        colorCls: 'c-lime',
+        headerGrad: 'linear-gradient(135deg, #65A30D, #3F6212)',
+        title: 'Arah Putar Negatif & > 360°',
+        prompt: 'Mengapa cos(−60°) tetap sama dengan cos(60°), sementara sin(−60°) berbalik menjadi negatif?',
+        math: 'cos(−θ) = +cos θ (genap)  ·  sin(−θ) = −sin θ (ganjil)',
+        question: 'Lalu apakah sin(390°) adalah sudut baru, atau posisi lama yang dicapai lewat satu putaran ekstra?',
+        tip: 'Dorong siswa menunjuk sumbu-x sebagai cermin bagi titik θ dan −θ.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>'
+      },
+      {
+        id: 'c9',
+        tag: 'Uji Balik',
+        colorCls: 'c-magenta',
+        headerGrad: 'linear-gradient(135deg, #DB2777, #9D174D)',
+        title: 'Aturan Sinus vs Aturan Cosinus',
+        prompt: 'Benarkah Teorema Pythagoras sebenarnya hanyalah “anak kandung” dari Aturan Cosinus saat sudutnya 90°?',
+        math: 'c² = a² + b² − 2ab·cos(90°)  ⇒  c² = a² + b²',
+        question: 'Jika Pythagoras sudah jadi kasus khusus, mengapa kita masih perlu mengajarkannya terlebih dahulu?',
+        tip: 'Tanyakan juga: apa jadinya jika sudutnya tumpul (>90°), apakah c² lebih besar dari a² + b²?',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="4" y1="20" x2="20" y2="4"></line></svg>'
+      },
+      {
+        id: 'c10',
+        tag: 'Audit Bukti',
+        colorCls: 'c-yellow',
+        headerGrad: 'linear-gradient(135deg, #D97706, #A16207)',
+        title: 'Satu Contoh ≠ Bukti Umum',
+        prompt: 'Mencoba θ = 30° dan θ = 45° lalu mendapatkan hasil sama belum cukup menjadi bukti umum!',
+        math: 'Coba uji: apakah sin(A + B) = sin A + sin B?',
+        question: 'Buktikan salah dengan θ = 30° dan 60°, lalu jelaskan mengapa rumus yang terlihat “masuk akal” bisa menyesatkan!',
+        tip: 'Poin penting: untuk menyangkal cukup 1 counterexample; untuk membuktikan butuh argumen umum.',
+        iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
+      }
+    ];
+
+    // Data Tata Cara Sidang Lengkap (Ditampilkan di awal & dibacakan oleh Audio Tata Cara)
+    const GUIDE_STEPS = [
+      {
+        num: 1,
+        title: 'Bentuk 4 Meja & Bagi Peran',
+        teacher: 'Bagi kelas menjadi 4 kelompok (Meja A, B, C, dan D) sesuai sudut pandang di papan.',
+        student: 'Pilih 4 pembicara di meja kalian: Pembuka Klaim, Penjaga Definisi, Penyanggah Lintas-Meja, dan Penutup.',
+        grad: 'linear-gradient(135deg, #1D4ED8, #0284C7)',
+        border: '#2563EB',
+        bg: '#EFF6FF',
+        ink: '#1E3A8A',
+        glow: 'rgba(37, 99, 235, 0.35)',
+        narration: 'Langkah satu: Bentuk empat meja dan bagi peran. Guru membagi kelas menjadi empat kelompok, yaitu Meja A Segitiga, Meja B Lingkaran Satuan, Meja C Aljabar, dan Meja D Gelombang. Di tiap meja, siswa menentukan empat pembicara: Pembuka Klaim, Penjaga Definisi, Penyanggah Lintas Meja, serta Penutup dan Sintesis.'
+      },
+      {
+        num: 2,
+        title: 'Pilih Sesi & Bacakan Pemantik',
+        teacher: 'Klik Sesi 1 sampai 6 (atau Acak Sesi), bacakan pertanyaan pemantik. Jangan buka tombol Jebakan dulu!',
+        student: 'Diskusi singkat satu sampai dua menit untuk membaca Klaim Awal meja kalian sesuai sesi yang aktif.',
+        grad: 'linear-gradient(135deg, #0D9488, #0F766E)',
+        border: '#0D9488',
+        bg: '#F0FDFA',
+        ink: '#115E59',
+        glow: 'rgba(13, 148, 136, 0.35)',
+        narration: 'Langkah dua: Pilih sesi dan bacakan pemantik. Guru memilih satu dari enam sesi konflik konsep atau menekan tombol Acak Sesi, lalu membacakan pertanyaan pemantik besar. Penting: jangan dulu membuka tombol Jebakan dan Batas Berlaku. Sementara itu, siswa berdiskusi singkat untuk memahami Klaim Awal meja masing-masing.'
+      },
+      {
+        num: 3,
+        title: 'Giliran Bicara Pakai Kartu & Timer',
+        teacher: 'Tekan tombol Mulai pada Timer 90 detik setiap kali satu pembicara tampil. Alihkan giliran saat waktu habis.',
+        student: 'Klik 1 Kartu Giliran di meja kalian, bacakan argumen dari layar besar, lalu klik Tandai Sudah Terpakai.',
+        grad: 'linear-gradient(135deg, #C2410C, #D97706)',
+        border: '#EA580C',
+        bg: '#FFF7ED',
+        ink: '#7C2D12',
+        glow: 'rgba(234, 88, 12, 0.35)',
+        narration: 'Langkah tiga: Giliran bicara memakai kartu dan timer. Saat pembicara tampil, siswa mengklik satu Kartu Giliran di blok mejanya untuk memunculkan kartu presentasi besar. Guru menekan tombol Mulai pada timer sembilan puluh detik. Setelah selesai bicara, tekan Tandai Sudah Terpakai agar tombol berubah menjadi hijau tercentang.'
+      },
+      {
+        num: 4,
+        title: 'Uji dengan Kartu Tantangan & Lab',
+        teacher: 'Saat argumen mulai datar atau terlalu yakin, klik 1 Kartu Tantangan di kanan untuk menginterupsi sidang.',
+        student: 'Jawab tantangan dengan kasus ekstrem 0°, 90°, 180°, contoh penyangkal, atau peragakan di Lab Trigonometri.',
+        grad: 'linear-gradient(135deg, #BE185D, #9333EA)',
+        border: '#DB2777',
+        bg: '#FDF2F8',
+        ink: '#831843',
+        glow: 'rgba(219, 39, 119, 0.35)',
+        narration: 'Langkah empat: Uji argumen dengan Kartu Tantangan dan Lab Visual. Guru atau meja lawan dapat memicu salah satu Kartu Tantangan di kolom kanan, seperti uji sudut nol derajat dan sembilan puluh derajat, contoh penyangkal, atau beda radian dan derajat. Jika butuh pembuktian gambar, buka tombol Lab Trigonometri.'
+      },
+      {
+        num: 5,
+        title: 'Buka Jebakan & Batas Berlaku',
+        teacher: 'Sesudah seluruh meja berdebat, klik tombol Buka Jebakan / Batas Berlaku untuk meluruskan miskonsepsi.',
+        student: 'Bandingkan klaim meja kalian dengan batas resmi: di mana kacamata meja kalian kuat dan di mana lemah?',
+        grad: 'linear-gradient(135deg, #E11D48, #B91C1C)',
+        border: '#E11D48',
+        bg: '#FFF1F2',
+        ink: '#881337',
+        glow: 'rgba(225, 29, 72, 0.35)',
+        narration: 'Langkah lima: Buka Jebakan dan Batas Berlaku. Setelah perdebatan selesai, barulah guru mengklik tombol merah Buka Jebakan atau Batas Berlaku. Bersama-sama, bandingkan pendapat tiap meja dengan batas domain rumus yang sebenarnya agar miskonsepsi terlihat jelas.'
+      },
+      {
+        num: 6,
+        title: 'Tutup dengan 1 Kalimat Sintesis',
+        teacher: 'Ajak seluruh kelas menyepakati 1 kalimat kesimpulan, ketik di kotak bawah papan, lalu salin atau unduh.',
+        student: 'Catat kesepakatan bersama kelas sebagai inti konsep sebelum pindah ke sesi berikutnya.',
+        grad: 'linear-gradient(135deg, #6D28D9, #4F46E5)',
+        border: '#7C3AED',
+        bg: '#F5F3FF',
+        ink: '#4C1D95',
+        glow: 'rgba(124, 58, 237, 0.35)',
+        narration: 'Langkah enam: Tutup dengan satu kalimat sintesis. Guru dan seluruh meja menyepakati satu kalimat kesimpulan bersama lalu mengetiknya di kotak Kesimpulan Bersama di bagian bawah papan. Catatan tersimpan otomatis di perangkat dan bisa diunduh dalam bentuk berkas teks. Aturan emas sidang: serang argumen bukan orangnya, wajib sertakan contoh angka atau sudut nyata, dengarkan sampai selesai, dan patuhi waktu bicara. Selamat bersidang!'
+      }
+    ];
+
+    /* =====================================================================
+       BAGIAN 2: STATE, PENYIMPANAN LOKAL, & AUDIO TATA CARA SIDANG SAJA
+       (Tanpa efek suara klik tombol / bel timer — khusus narasi tata cara)
+       ===================================================================== */
+    const STORAGE_KEY_NOTES = 'sidang_trigo_notes_v1';
+    const STORAGE_KEY_USED = 'sidang_trigo_used_v1';
+
+    let state = {
+      sessionIndex: 0,
+      trapOpen: false,
+      guideOpen: true,
+      guideSpeechState: 'idle', // 'idle' | 'playing' | 'paused'
+      guideActiveStep: -1,
+      guideRate: 1,
+      guideSingleMode: false,
+      usedRoles: {},      // format: { 's1:A:opening': true }
+      usedChallenges: {}, // format: { 'c1': true }
+      notes: {},          // format: { 's1': '...' }
+      activeModalCard: null, // { type: 'role'|'challenge', key, ... }
+      timerDefault: 90,
+      timerLeft: 90,
+      timerRunning: false,
+      timerInterval: null,
+      labAngle: 30,
+      labSweepTimer: null
+    };
+
+    function loadStorage() {
+      try {
+        const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+        if (savedNotes) state.notes = JSON.parse(savedNotes) || {};
+        const savedUsed = localStorage.getItem(STORAGE_KEY_USED);
+        if (savedUsed) {
+          const parsed = JSON.parse(savedUsed);
+          state.usedRoles = parsed.roles || {};
+          state.usedChallenges = parsed.challenges || {};
+        }
+      } catch (e) {
+        // Fallback aman jika storage dibatasi browser
+      }
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(state.notes));
+      } catch (e) {}
+    }
+
+    function saveUsed() {
+      try {
+        localStorage.setItem(STORAGE_KEY_USED, JSON.stringify({
+          roles: state.usedRoles,
+          challenges: state.usedChallenges
+        }));
+      } catch (e) {}
+    }
+
+    // Audio khusus pembacaan Tata Cara Sidang (Web Speech API, 100% offline)
+    let speechQueueToken = 0;
+
+    function pickIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => /^id[-_]/i.test(v.lang)) ||
+        voices.find(v => /indonesia|damayanti|gadis|ardi/i.test(v.name)) ||
+        null
+      );
+    }
+
+    function syncGuideAudioUI(customMsg) {
+      const topBtn = document.getElementById('btnTopGuideAudio');
+      const topLabel = document.getElementById('topGuideAudioLabel');
+      const playLabel = document.getElementById('guidePlayLabel');
+      const pauseBtn = document.getElementById('btnGuidePause');
+      const pauseLabel = document.getElementById('guidePauseLabel');
+      const stopBtn = document.getElementById('btnGuideStop');
+      const statusEl = document.getElementById('guideAudioStatusText');
+
+      const isPlaying = state.guideSpeechState === 'playing';
+      const isPaused = state.guideSpeechState === 'paused';
+      const active = isPlaying || isPaused;
+
+      topBtn.classList.toggle('is-speaking', active);
+      topLabel.textContent = active ? 'Stop Audio Tata Cara' : 'Audio Tata Cara';
+      playLabel.textContent = active ? 'Ulangi dari Awal' : 'Putar Audio Tata Cara';
+      pauseBtn.disabled = !active;
+      stopBtn.disabled = !active;
+      pauseLabel.textContent = isPaused ? 'Lanjut' : 'Jeda';
+
+      if (customMsg) {
+        statusEl.textContent = customMsg;
+      } else if (isPlaying && state.guideActiveStep >= 0) {
+        const st = GUIDE_STEPS[state.guideActiveStep];
+        statusEl.textContent = `● Membaca Langkah ${st.num}: ${st.title}`;
+      } else if (isPaused && state.guideActiveStep >= 0) {
+        const st = GUIDE_STEPS[state.guideActiveStep];
+        statusEl.textContent = `■ Dijeda pada Langkah ${st.num}: ${st.title}`;
+      } else {
+        statusEl.textContent = 'Siap membacakan panduan suara (6 langkah + aturan emas)';
+      }
+
+      document.querySelectorAll('.guide-step').forEach((card, idx) => {
+        card.classList.toggle('is-speaking', active && idx === state.guideActiveStep);
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.rate) === state.guideRate);
+      });
+    }
+
+    function stopGuideAudio(statusMsg) {
+      speechQueueToken += 1;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      state.guideSpeechState = 'idle';
+      state.guideActiveStep = -1;
+      state.guideSingleMode = false;
+      syncGuideAudioUI(statusMsg);
+    }
+
+    function speakGuideStepAt(index, singleOnly = false) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        showToast('Perangkat ini tidak mendukung pembacaan suara otomatis.');
+        syncGuideAudioUI('Audio suara tidak tersedia di browser ini.');
+        return;
+      }
+      if (index < 0 || index >= GUIDE_STEPS.length) {
+        stopGuideAudio('Selesai membacakan seluruh tata cara sidang.');
+        return;
+      }
+
+      // Pastikan panel panduan terbuka agar siswa bisa mengikuti langkah yang disorot
+      if (!state.guideOpen) {
+        state.guideOpen = true;
+        renderGuideVisibility();
+      }
+
+      const myToken = ++speechQueueToken;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      state.guideSingleMode = singleOnly;
+      state.guideActiveStep = index;
+      state.guideSpeechState = 'playing';
+      syncGuideAudioUI();
+
+      const step = GUIDE_STEPS[index];
+      const utter = new SpeechSynthesisUtterance(step.narration);
+      utter.lang = 'id-ID';
+      utter.rate = state.guideRate;
+      const idVoice = pickIndonesianVoice();
+      if (idVoice) utter.voice = idVoice;
+
+      utter.onend = () => {
+        if (myToken !== speechQueueToken) return;
+        if (!state.guideSingleMode && index + 1 < GUIDE_STEPS.length) {
+          speakGuideStepAt(index + 1, false);
+        } else {
+          state.guideSpeechState = 'idle';
+          state.guideActiveStep = -1;
+          syncGuideAudioUI(
+            singleOnly
+              ? `Selesai membacakan Langkah ${step.num}.`
+              : 'Selesai membacakan seluruh tata cara sidang.'
+          );
+        }
+      };
+
+      utter.onerror = () => {
+        if (myToken !== speechQueueToken) return;
+        stopGuideAudio('Gagal memutar audio di perangkat ini.');
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        stopGuideAudio('Gagal memutar audio di perangkat ini.');
+      }
+    }
+
+    function togglePauseGuideAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (state.guideSpeechState === 'playing') {
+        try { window.speechSynthesis.pause(); } catch (e) {}
+        state.guideSpeechState = 'paused';
+        syncGuideAudioUI();
+      } else if (state.guideSpeechState === 'paused') {
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        state.guideSpeechState = 'playing';
+        syncGuideAudioUI();
+      }
+    }
+
+    function renderGuideSteps() {
+      const grid = document.getElementById('guideStepsGrid');
+      grid.innerHTML = GUIDE_STEPS.map((st, idx) => `
+        <article
+          class="guide-step"
+          data-step-idx="${idx}"
+          style="--gs-grad:${st.grad};--gs-border:${st.border};--gs-bg:${st.bg};--gs-ink:${st.ink};--gs-glow:${st.glow};"
+        >
+          <div class="guide-step-head">
+            <div class="guide-step-heading">
+              <span class="guide-step-num">${st.num}</span>
+              <h3>${escapeHtml(st.title)}</h3>
+            </div>
+            <button type="button" class="btn-step-listen" data-listen-idx="${idx}" title="Dengarkan Langkah ${st.num}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <span>Dengar</span>
+            </button>
+          </div>
+          <div class="guide-step-content">
+            <div class="guide-role-row">
+              <strong>Guru (Moderator)</strong>
+              <span>${escapeHtml(st.teacher)}</span>
+            </div>
+            <div class="guide-role-row">
+              <strong>Siswa (4 Meja)</strong>
+              <span>${escapeHtml(st.student)}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.btn-step-listen').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speakGuideStepAt(Number(btn.dataset.listenIdx), true);
+        });
+      });
+
+      syncGuideAudioUI();
+    }
+
+    function renderGuideVisibility() {
+      const card = document.getElementById('guideCard');
+      const btn = document.getElementById('btnToggleGuide');
+      const label = document.getElementById('guideToggleLabel');
+      card.classList.toggle('is-collapsed', !state.guideOpen);
+      btn.setAttribute('aria-expanded', String(state.guideOpen));
+      label.textContent = state.guideOpen ? 'Tutup Tata Cara' : 'Tata Cara';
+    }
+
+    // Toast feedback singkat
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* =====================================================================
+       BAGIAN 3: ILUSTRASI SVG KONSEP PER SESI (100% OFFLINE)
+       ===================================================================== */
+    function renderSessionDiagram(type) {
+      switch (type) {
+        case 'triangle-vs-circle':
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <!-- Lingkaran satuan kiri -->
+            <line x1="20" y1="98" x2="170" y2="98" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="95" y1="22" x2="95" y2="152" stroke="#94A3B8" stroke-width="1.5"/>
+            <circle cx="95" cy="98" r="52" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 118 98 A 23 23 0 0 0 83.5 78.1" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+            <line x1="95" y1="98" x2="69" y2="53" stroke="#2563EB" stroke-width="3"/>
+            <line x1="69" y1="53" x2="69" y2="98" stroke="#059669" stroke-width="3"/>
+            <circle cx="69" cy="53" r="5" fill="#DC2626"/>
+            <text x="115" y="72" font-size="11" font-weight="800" fill="#B91C1C">120°</text>
+            <text x="41" y="79" font-size="11" font-weight="800" fill="#059669">y = ½√3</text>
+            <text x="48" y="114" font-size="10.5" font-weight="800" fill="#2563EB">x = −½</text>
+            <!-- Segitiga siku-siku kanan -->
+            <polygon points="185,126 255,126 255,66" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+            <rect x="245" y="116" width="10" height="10" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <text x="200" y="143" font-size="10.5" font-weight="800" fill="#475569">Maks &lt; 90°</text>
+            <text x="193" y="54" font-size="11" font-weight="800" fill="#1E3A8A">Segitiga biasa</text>
+          </svg>`;
+        case 'quadrant-signs':
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <line x1="25" y1="126" x2="255" y2="126" stroke="#64748B" stroke-width="1.8"/>
+            <line x1="140" y1="20" x2="140" y2="155" stroke="#64748B" stroke-width="1.8"/>
+            <path d="M 55 126 A 85 85 0 0 1 225 126" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <line x1="140" y1="126" x2="214" y2="83" stroke="#0D9488" stroke-width="2.8"/>
+            <line x1="140" y1="126" x2="66" y2="83" stroke="#E11D48" stroke-width="2.8"/>
+            <line x1="66" y1="83" x2="214" y2="83" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="214" y1="83" x2="214" y2="126" stroke="#059669" stroke-width="2.5"/>
+            <line x1="66" y1="83" x2="66" y2="126" stroke="#059669" stroke-width="2.5"/>
+            <circle cx="214" cy="83" r="5" fill="#0D9488"/>
+            <circle cx="66" cy="83" r="5" fill="#E11D48"/>
+            <text x="195" y="72" font-size="11" font-weight="800" fill="#0F766E">30° (+x, +y)</text>
+            <text x="26" y="72" font-size="11" font-weight="800" fill="#BE123C">150° (−x, +y)</text>
+            <text x="115" y="148" font-size="11" font-weight="800" fill="#047857">Tinggi y sama!</text>
+          </svg>`;
+        case 'tan-asymptote':
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <!-- Lingkaran satuan kiri -->
+            <line x1="20" y1="120" x2="155" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="78" y1="22" x2="78" y2="155" stroke="#94A3B8" stroke-width="1.5"/>
+            <circle cx="78" cy="120" r="46" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="124" y1="20" x2="124" y2="155" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="78" y1="120" x2="78" y2="26" stroke="#4F46E5" stroke-width="3"/>
+            <text x="64" y="19" font-size="10.5" font-weight="800" fill="#4338CA">θ = 90°</text>
+            <text x="128" y="34" font-size="10" font-weight="800" fill="#C2410C">x = 1</text>
+            <text x="86" y="57" font-size="10" font-weight="800" fill="#DC2626">Sejajar!</text>
+            <!-- Asimtot grafik kanan -->
+            <line x1="175" y1="90" x2="265" y2="90" stroke="#94A3B8" stroke-width="1.4"/>
+            <line x1="220" y1="22" x2="220" y2="155" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 180 112 Q 210 96 216 26" fill="none" stroke="#4F46E5" stroke-width="2.8"/>
+            <path d="M 224 152 Q 230 88 260 72" fill="none" stroke="#4F46E5" stroke-width="2.8"/>
+            <text x="196" y="18" font-size="10" font-weight="800" fill="#DC2626">Asimtot</text>
+          </svg>`;
+        case 'radian-degree':
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <circle cx="115" cy="95" r="56" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2"/>
+            <path d="M 115 95 L 171 95 A 56 56 0 0 0 145.3 47.9 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.6"/>
+            <path d="M 171 95 A 56 56 0 0 0 145.3 47.9" fill="none" stroke="#BE123C" stroke-width="5"/>
+            <text x="134" y="112" font-size="12" font-weight="800" fill="#881337">r</text>
+            <text x="169" y="64" font-size="12" font-weight="800" fill="#BE123C">s = r</text>
+            <text x="130" y="85" font-size="10.5" font-weight="800" fill="#E11D48">1 rad</text>
+            <rect x="188" y="44" width="76" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="196" y="66" font-size="11" font-weight="800" fill="#0F172A">1 rad ≈</text>
+            <text x="196" y="84" font-size="14" font-weight="800" fill="#E11D48">57,3°</text>
+            <text x="196" y="108" font-size="10.5" font-weight="800" fill="#475569">π rad = 180°</text>
+          </svg>`;
+        case 'identity-circle':
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <line x1="25" y1="90" x2="170" y2="90" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="98" y1="22" x2="98" y2="155" stroke="#94A3B8" stroke-width="1.5"/>
+            <circle cx="98" cy="90" r="52" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+            <line x1="98" y1="90" x2="61" y2="127" stroke="#1E293B" stroke-width="3"/>
+            <line x1="61" y1="90" x2="61" y2="127" stroke="#059669" stroke-width="3"/>
+            <line x1="61" y1="90" x2="98" y2="90" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="61" cy="127" r="5" fill="#D97706"/>
+            <text x="178" y="65" font-size="11.5" font-weight="800" fill="#B45309">x² + y² = 1</text>
+            <text x="178" y="88" font-size="11" font-weight="800" fill="#0F172A">cos²θ + sin²θ = 1</text>
+            <text x="178" y="114" font-size="10.5" font-weight="700" fill="#DC2626">Bagi cos²θ →</text>
+            <text x="178" y="130" font-size="10.5" font-weight="800" fill="#DC2626">Wajib cos θ ≠ 0!</text>
+          </svg>`;
+        case 'ambiguous-ssa':
+        default:
+          return `<svg viewBox="0 0 280 175" aria-hidden="true">
+            <rect x="4" y="4" width="272" height="167" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <line x1="25" y1="138" x2="258" y2="138" stroke="#475569" stroke-width="2.5"/>
+            <line x1="40" y1="138" x2="178" y2="54" stroke="#0F172A" stroke-width="2.8"/>
+            <line x1="178" y1="54" x2="178" y2="138" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <!-- Busur dua potong -->
+            <path d="M 108 138 A 96 96 0 0 0 245 138" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="178" y1="54" x2="128" y2="138" stroke="#E11D48" stroke-width="2.6"/>
+            <line x1="178" y1="54" x2="228" y2="138" stroke="#059669" stroke-width="2.6"/>
+            <circle cx="128" cy="138" r="5" fill="#E11D48"/>
+            <circle cx="228" cy="138" r="5" fill="#059669"/>
+            <text x="58" y="128" font-size="11" font-weight="800" fill="#0F172A">30°</text>
+            <text x="90" y="92" font-size="11" font-weight="800" fill="#0F172A">b = 10</text>
+            <text x="184" y="102" font-size="10.5" font-weight="800" fill="#64748B">h=5</text>
+            <text x="135" y="96" font-size="10.5" font-weight="800" fill="#BE123C">a=6</text>
+            <text x="208" y="96" font-size="10.5" font-weight="800" fill="#047857">a=6</text>
+            <text x="115" y="156" font-size="11" font-weight="800" fill="#BE123C">B₂ (123,6°)</text>
+            <text x="210" y="156" font-size="11" font-weight="800" fill="#047857">B₁ (56,4°)</text>
+          </svg>`;
+      }
+    }
+
+    /* =====================================================================
+       BAGIAN 4: RENDER UI UTAMA
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSessionStrip() {
+      const strip = document.getElementById('sessionStrip');
+      strip.innerHTML = SESSIONS.map((s, idx) => `
+        <button
+          type="button"
+          class="session-btn ${idx === state.sessionIndex ? 'active' : ''}"
+          data-session="${idx}"
+          style="background:${s.gradient};--s-glow:${s.glow};"
+          aria-pressed="${idx === state.sessionIndex}"
+        >
+          <span class="s-num">${escapeHtml(s.num)}</span>
+          <span class="s-label">${escapeHtml(s.shortLabel)}</span>
+        </button>
+      `).join('');
+
+      strip.querySelectorAll('.session-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectSession(Number(btn.dataset.session));
+        });
+      });
+    }
+
+    function renderPromptCard() {
+      const s = SESSIONS[state.sessionIndex];
+      const card = document.getElementById('promptCard');
+      card.style.setProperty('--session-color', s.color);
+      card.style.setProperty('--session-gradient', s.gradient);
+
+      document.getElementById('promptMeta').textContent = `${s.topic} · Sidang 4 Meja`;
+      document.getElementById('promptSessionCode').textContent = `${s.num} dari ${SESSIONS.length}`;
+      document.getElementById('promptTitle').textContent = s.title;
+      document.getElementById('promptQuestion').textContent = s.pemantik;
+      document.getElementById('sessionDiagram').innerHTML = renderSessionDiagram(s.diagramType);
+      document.getElementById('diagramCaption').textContent = s.diagramCaption;
+      document.getElementById('trapText').textContent = s.jebakan;
+      document.getElementById('trapBoundary').textContent = s.batasBerlaku;
+
+      const trapDrawer = document.getElementById('trapDrawer');
+      const trapBtn = document.getElementById('btnToggleTrap');
+      const trapLabel = document.getElementById('trapBtnLabel');
+      trapDrawer.classList.toggle('open', state.trapOpen);
+      trapBtn.classList.toggle('is-open', state.trapOpen);
+      trapBtn.setAttribute('aria-expanded', String(state.trapOpen));
+      trapLabel.textContent = state.trapOpen ? 'Sembunyikan Jebakan / Batas Berlaku' : 'Buka Jebakan / Batas Berlaku';
+    }
+
+    function renderTables() {
+      const s = SESSIONS[state.sessionIndex];
+      const grid = document.getElementById('tablesGrid');
+      let usedCount = 0;
+
+      grid.innerHTML = TABLES.map(t => {
+        const claim = s.claims[t.id] || '';
+        const roleBtns = ROLES.map(r => {
+          const key = `${s.id}:${t.id}:${r.id}`;
+          const isUsed = !!state.usedRoles[key];
+          if (isUsed) usedCount++;
+          const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          return `
+            <button
+              type="button"
+              class="role-btn ${r.cls} ${isUsed ? 'is-used' : ''}"
+              data-table="${t.id}"
+              data-role="${r.id}"
+              title="${isUsed ? 'Sudah terpakai — klik untuk membuka ulang' : 'Buka kartu ' + escapeHtml(r.label)}"
+            >
+              ${isUsed ? checkIcon : r.iconSvg}
+              <span class="role-text">${escapeHtml(r.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="table-card table-${t.id}">
+            <div class="table-head">
+              <div class="table-badge" aria-hidden="true">${t.iconSvg}</div>
+              <div class="table-head-text">
+                <div class="table-code">${escapeHtml(t.code)}</div>
+                <h3 class="table-name">${escapeHtml(t.name)}</h3>
+              </div>
+            </div>
+            <div class="table-body">
+              <div class="table-lens-grid">
+                <div class="lens-line"><strong>Kacamata Utama:</strong> ${escapeHtml(t.lens)}</div>
+                <div class="lens-line"><strong>Kelemahan Bawaan:</strong> ${escapeHtml(t.weakness)}</div>
+              </div>
+              <div class="table-claim">
+                <span class="table-claim-label">Klaim Awal ${escapeHtml(s.num)}</span>
+                ${escapeHtml(claim)}
+              </div>
+              <div class="role-grid">
+                ${roleBtns}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('rolesUsedSummary').textContent = `${usedCount} / ${TABLES.length * ROLES.length} kartu giliran terpakai`;
+
+      grid.querySelectorAll('.role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openRoleModal(btn.dataset.table, btn.dataset.role);
+        });
+      });
+    }
+
+    function renderChallenges() {
+      const list = document.getElementById('challengeList');
+      let usedCount = 0;
+
+      list.innerHTML = CHALLENGES.map(c => {
+        const isUsed = !!state.usedChallenges[c.id];
+        if (isUsed) usedCount++;
+        const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        return `
+          <button
+            type="button"
+            class="challenge-btn ${c.colorCls} ${isUsed ? 'is-used' : ''}"
+            data-challenge="${c.id}"
+          >
+            ${isUsed ? checkIcon : c.iconSvg}
+            <span>
+              <span class="c-meta">${isUsed ? '✓ Sudah dipakai · ' : ''}${escapeHtml(c.tag)}</span>
+              ${escapeHtml(c.title)}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('challengeUsedSummary').textContent = `${usedCount} / ${CHALLENGES.length} terpakai`;
+
+      list.querySelectorAll('.challenge-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openChallengeModal(btn.dataset.challenge);
+        });
+      });
+    }
+
+    function renderConclusion() {
+      const s = SESSIONS[state.sessionIndex];
+      document.getElementById('conclusionSessionTitle').textContent = `${s.num}: ${s.shortLabel}`;
+      const input = document.getElementById('conclusionInput');
+      input.value = state.notes[s.id] || '';
+      document.getElementById('saveStatus').textContent = input.value.trim()
+        ? 'Tersimpan otomatis di perangkat'
+        : 'Belum ada catatan pada sesi ini';
+    }
+
+    function renderAll() {
+      renderSessionStrip();
+      renderPromptCard();
+      renderTables();
+      renderChallenges();
+      renderConclusion();
+      renderGuideVisibility();
+    }
+
+    function selectSession(index) {
+      state.sessionIndex = (index + SESSIONS.length) % SESSIONS.length;
+      state.trapOpen = false;
+      renderAll();
+    }
+
+    /* =====================================================================
+       BAGIAN 5: MODAL KARTU PRESENTASI BESAR
+       ===================================================================== */
+    function openRoleModal(tableId, roleId) {
+      const s = SESSIONS[state.sessionIndex];
+      const t = TABLES.find(x => x.id === tableId);
+      const r = ROLES.find(x => x.id === roleId);
+      const key = `${s.id}:${t.id}:${r.id}`;
+      const promptText = (s.rolePrompts[t.id] && s.rolePrompts[t.id][r.id]) || s.claims[t.id];
+
+      const gradients = {
+        A: 'linear-gradient(135deg, #1D4ED8, #0284C7)',
+        B: 'linear-gradient(135deg, #047857, #059669)',
+        C: 'linear-gradient(135deg, #C2410C, #D97706)',
+        D: 'linear-gradient(135deg, #6D28D9, #7C3AED)'
+      };
+
+      state.activeModalCard = { type: 'role', key };
+
+      document.getElementById('modalHead').style.background = gradients[t.id];
+      document.getElementById('modalKicker').textContent = `${s.num} · ${t.code}: ${t.name}`;
+      document.getElementById('modalTitle').textContent = `Kartu ${r.label}`;
+      document.getElementById('modalPrompt').textContent = promptText;
+      document.getElementById('modalMath').textContent = `Klaim Meja: “${s.claims[t.id]}”`;
+      document.getElementById('modalDetailLeftLabel').textContent = 'Kacamata Utama Meja Ini';
+      document.getElementById('modalDetailLeftText').textContent = t.lens;
+      document.getElementById('modalDetailRightLabel').textContent = 'Waspadai Kelemahan Bawaan';
+      document.getElementById('modalDetailRightText').textContent = t.weakness;
+
+      syncModalUsedBtn();
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function openChallengeModal(challengeId) {
+      const c = CHALLENGES.find(x => x.id === challengeId);
+      if (!c) return;
+      state.activeModalCard = { type: 'challenge', key: c.id };
+
+      document.getElementById('modalHead').style.background = c.headerGrad;
+      document.getElementById('modalKicker').textContent = `Kartu Interupsi / Tantangan · ${c.tag}`;
+      document.getElementById('modalTitle').textContent = c.title;
+      document.getElementById('modalPrompt').textContent = c.prompt;
+      document.getElementById('modalMath').textContent = c.math;
+      document.getElementById('modalDetailLeftLabel').textContent = 'Pertanyaan Uji Silang';
+      document.getElementById('modalDetailLeftText').textContent = c.question;
+      document.getElementById('modalDetailRightLabel').textContent = 'Panduan Guru';
+      document.getElementById('modalDetailRightText').textContent = c.tip;
+
+      syncModalUsedBtn();
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function syncModalUsedBtn() {
+      const card = state.activeModalCard;
+      if (!card) return;
+      const isUsed = card.type === 'role'
+        ? !!state.usedRoles[card.key]
+        : !!state.usedChallenges[card.key];
+      const btn = document.getElementById('btnToggleCardUsed');
+      const label = document.getElementById('markUsedLabel');
+      btn.classList.toggle('is-used', isUsed);
+      label.textContent = isUsed ? 'Sudah Terpakai (Batalkan)' : 'Tandai Sudah Terpakai';
+    }
+
+    function closeCardModal() {
+      document.getElementById('cardModal').classList.remove('open');
+      state.activeModalCard = null;
+    }
+
+    /* =====================================================================
+       BAGIAN 6: TIMER DISKUSI (DEFAULT 90 DETIK + PROGRESS RING & BAR)
+       ===================================================================== */
+    const RING_CIRC = 2 * Math.PI * 72; // 452.39
+
+    function formatTime(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const ratio = state.timerDefault > 0 ? Math.min(1, Math.max(0, state.timerLeft / state.timerDefault)) : 0;
+      const ring = document.getElementById('timerRingFg');
+      const bar = document.getElementById('timerBarFill');
+      const digits = document.getElementById('timerDigits');
+      const status = document.getElementById('timerStatus');
+      const visual = document.getElementById('timerVisual');
+
+      digits.textContent = formatTime(state.timerLeft);
+      ring.style.strokeDashoffset = String(RING_CIRC * (1 - ratio));
+      bar.style.width = `${ratio * 100}%`;
+
+      let color = '#059669';
+      let barGrad = 'linear-gradient(90deg, #10B981, #059669)';
+      status.classList.remove('warn', 'danger');
+      visual.classList.remove('timer-pulse');
+
+      if (state.timerLeft <= 0) {
+        color = '#E11D48';
+        barGrad = 'linear-gradient(90deg, #FB7185, #E11D48)';
+        status.classList.add('danger');
+        status.textContent = '▲ Waktu Habis!';
+      } else if (ratio <= 0.18 || state.timerLeft <= 15) {
+        color = '#E11D48';
+        barGrad = 'linear-gradient(90deg, #F43F5E, #BE123C)';
+        status.classList.add('danger');
+        status.textContent = state.timerRunning ? '▲ Hampir Habis' : '■ Dijeda (Kritis)';
+        if (state.timerRunning) visual.classList.add('timer-pulse');
+      } else if (ratio <= 0.42) {
+        color = '#D97706';
+        barGrad = 'linear-gradient(90deg, #FBBF24, #D97706)';
+        status.classList.add('warn');
+        status.textContent = state.timerRunning ? '● Berjalan' : '■ Dijeda';
+      } else {
+        status.textContent = state.timerRunning
+          ? '● Berjalan'
+          : (state.timerLeft === state.timerDefault ? '● Siap Dimulai' : '■ Dijeda');
+      }
+
+      ring.style.stroke = color;
+      bar.style.background = barGrad;
+      document.getElementById('timerTurnLabel').textContent = `${state.timerDefault} detik / giliran`;
+
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.sec) === state.timerDefault);
+      });
+    }
+
+    function startTimer() {
+      if (state.timerLeft <= 0) {
+        state.timerLeft = state.timerDefault;
+      }
+      if (state.timerRunning) return;
+      state.timerRunning = true;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timerLeft -= 1;
+        if (state.timerLeft <= 0) {
+          state.timerLeft = 0;
+          pauseTimer();
+          showToast('Waktu giliran habis! Silakan beralih ke meja berikutnya.');
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      state.timerRunning = false;
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer(newDefault) {
+      pauseTimer();
+      if (typeof newDefault === 'number') state.timerDefault = newDefault;
+      state.timerLeft = state.timerDefault;
+      updateTimerUI();
+    }
+
+    function addTimerSeconds(extra = 30) {
+      state.timerLeft += extra;
+      if (state.timerLeft > state.timerDefault) {
+        state.timerDefault = state.timerLeft;
+      }
+      updateTimerUI();
+    }
+
+    /* =====================================================================
+       BAGIAN 7: MINI LAB VISUAL TRIGONOMETRI (OFFLINE SVG INTERAKTIF)
+       ===================================================================== */
+    const LAB_SNAPS = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 270, 315, 360];
+
+    function formatRadLabel(deg) {
+      const exactMap = {
+        0: '0', 30: 'π/6', 45: 'π/4', 60: 'π/3', 90: 'π/2',
+        120: '2π/3', 135: '3π/4', 150: '5π/6', 180: 'π',
+        210: '7π/6', 225: '5π/4', 240: '4π/3', 270: '3π/2',
+        300: '5π/3', 315: '7π/4', 330: '11π/6', 360: '2π'
+      };
+      const rad = (deg * Math.PI) / 180;
+      if (exactMap[deg]) return `${exactMap[deg]} (${rad.toFixed(2)})`;
+      return `${rad.toFixed(3)} rad`;
+    }
+
+    function getQuadrantLabel(deg) {
+      const d = ((deg % 360) + 360) % 360;
+      if (d === 0) return 'Sumbu +X (Batas I / IV)';
+      if (d === 90) return 'Sumbu +Y (Batas I / II · cos = 0)';
+      if (d === 180) return 'Sumbu −X (Batas II / III · sin = 0)';
+      if (d === 270) return 'Sumbu −Y (Batas III / IV · cos = 0)';
+      if (d < 90) return 'Kuadran I (+x, +y · Semua +)';
+      if (d < 180) return 'Kuadran II (−x, +y · Hanya sin +)';
+      if (d < 270) return 'Kuadran III (−x, −y · Hanya tan +)';
+      return 'Kuadran IV (+x, −y · Hanya cos +)';
+    }
+
+    function renderLab(deg) {
+      state.labAngle = deg;
+      const rad = (deg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const isTanUndef = Math.abs(c) < 1e-6;
+      const tVal = isTanUndef ? null : s / c;
+
+      document.getElementById('labAngleSlider').value = String(deg);
+      document.getElementById('labAngleText').textContent = `${deg}°`;
+      document.getElementById('labSinVal').textContent = s.toFixed(3);
+      document.getElementById('labCosVal').textContent = c.toFixed(3);
+      document.getElementById('labTanVal').textContent = isTanUndef ? 'Tak Terdef.' : tVal.toFixed(3);
+      document.getElementById('labRadVal').textContent = formatRadLabel(deg);
+      document.getElementById('labQuadInfo').textContent = getQuadrantLabel(deg);
+
+      document.querySelectorAll('.snap-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.deg) === deg);
+      });
+
+      // Lingkaran satuan
+      const cx = 140, cy = 150, R = 95;
+      const px = cx + c * R;
+      const py = cy - s * R;
+      const tanX = cx + R;
+      const clampedTan = isTanUndef ? 0 : Math.max(-135, Math.min(135, tVal * R));
+      const tanLineSvg = isTanUndef
+        ? `<text x="${tanX - 38}" y="28" font-size="11" font-weight="800" fill="#DC2626">Sejajar x = 1</text>`
+        : `<line x1="${tanX}" y1="${cy}" x2="${tanX}" y2="${cy - clampedTan}" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+           <line x1="${px}" y1="${py}" x2="${tanX}" y2="${cy - clampedTan}" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>`;
+
+      const arcLarge = deg > 180 ? 1 : 0;
+      const arcR = 26;
+      const ax = cx + Math.cos(rad) * arcR;
+      const ay = cy - Math.sin(rad) * arcR;
+      const arcPath = deg === 0
+        ? ''
+        : (deg === 360
+          ? `<circle cx="${cx}" cy="${cy}" r="${arcR}" fill="rgba(124,58,237,0.12)" stroke="#7C3AED" stroke-width="2"/>`
+          : `<path d="M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 ${arcLarge} 0 ${ax} ${ay} Z" fill="rgba(124,58,237,0.14)" stroke="#7C3AED" stroke-width="2"/>`);
+
+      document.getElementById('labCircleSvg').innerHTML = `
+        <line x1="15" y1="${cy}" x2="285" y2="${cy}" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="${cx}" y1="12" x2="${cx}" y2="288" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="${tanX}" y1="12" x2="${tanX}" y2="288" stroke="#FED7AA" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        ${arcPath}
+        <line x1="${cx}" y1="${cy}" x2="${px}" y2="${cy}" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+        ${tanLineSvg}
+        <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#0F172A" stroke-width="2.8"/>
+        <circle cx="${px}" cy="${py}" r="7" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="${cx + R + 6}" y="${cy + 14}" font-size="11" font-weight="800" fill="#475569">1</text>
+        <text x="${cx - R - 18}" y="${cy + 14}" font-size="11" font-weight="800" fill="#475569">-1</text>
+        <text x="${cx + 6}" y="${cy - R - 6}" font-size="11" font-weight="800" fill="#475569">1</text>
+        <text x="${cx + 6}" y="${cy + R + 16}" font-size="11" font-weight="800" fill="#475569">-1</text>
+      `;
+
+      // Grafik Gelombang 0° - 360°
+      const ox = 46, oy = 135, W = 490, H = 95;
+      let sinPts = [], cosPts = [];
+      for (let i = 0; i <= 360; i += 3) {
+        const x = ox + (i / 360) * W;
+        const r = (i * Math.PI) / 180;
+        sinPts.push(`${x.toFixed(1)},${(oy - Math.sin(r) * H).toFixed(1)}`);
+        cosPts.push(`${x.toFixed(1)},${(oy - Math.cos(r) * H).toFixed(1)}`);
+      }
+      const curX = ox + (deg / 360) * W;
+      const sinY = oy - s * H;
+      const cosY = oy - c * H;
+
+      document.getElementById('labWaveSvg').innerHTML = `
+        <rect x="${ox}" y="${oy - H - 15}" width="${W}" height="${(H + 15) * 2}" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox + W}" y2="${oy}" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="${ox}" y1="${oy - H}" x2="${ox + W}" y2="${oy - H}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+        <line x1="${ox}" y1="${oy + H}" x2="${ox + W}" y2="${oy + H}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+        ${[90, 180, 270, 360].map(mark => {
+          const mx = ox + (mark / 360) * W;
+          return `<line x1="${mx}" y1="${oy - H - 12}" x2="${mx}" y2="${oy + H + 12}" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+                  <text x="${mx - 12}" y="${oy + H + 28}" font-size="11.5" font-weight="800" fill="#475569">${mark}°</text>`;
+        }).join('')}
+        <text x="12" y="${oy - H + 4}" font-size="11.5" font-weight="800" fill="#475569">+1</text>
+        <text x="24" y="${oy + 4}" font-size="11.5" font-weight="800" fill="#475569">0</text>
+        <text x="15" y="${oy + H + 4}" font-size="11.5" font-weight="800" fill="#475569">-1</text>
+        <polyline points="${cosPts.join(' ')}" fill="none" stroke="#2563EB" stroke-width="3" opacity="0.88"/>
+        <polyline points="${sinPts.join(' ')}" fill="none" stroke="#059669" stroke-width="3.5"/>
+        <line x1="${curX}" y1="${oy - H - 12}" x2="${curX}" y2="${oy + H + 12}" stroke="#7C3AED" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="${curX}" cy="${cosY}" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="${curX}" cy="${sinY}" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+      `;
+    }
+
+    function stopLabSweep() {
+      if (state.labSweepTimer) {
+        clearInterval(state.labSweepTimer);
+        state.labSweepTimer = null;
+      }
+      document.getElementById('btnLabSweep').textContent = 'Putar Otomatis';
+    }
+
+    function openLabModal() {
+      const s = SESSIONS[state.sessionIndex];
+      const snapsWrap = document.getElementById('labSnaps');
+      if (!snapsWrap.hasChildNodes()) {
+        snapsWrap.innerHTML = LAB_SNAPS.map(d =>
+          `<button type="button" class="snap-btn" data-deg="${d}">${d}°</button>`
+        ).join('');
+        snapsWrap.querySelectorAll('.snap-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            stopLabSweep();
+            renderLab(Number(b.dataset.deg));
+          });
+        });
+      }
+      renderLab(s.labAngle ?? 30);
+      document.getElementById('labModal').classList.add('open');
+    }
+
+    function closeLabModal() {
+      stopLabSweep();
+      document.getElementById('labModal').classList.remove('open');
+    }
+
+    /* =====================================================================
+       BAGIAN 8: INISIALISASI EVENT & PINTASAN KEYBOARD
+       ===================================================================== */
+    function initEvents() {
+      // Acak sesi
+      document.getElementById('btnRandomSession').addEventListener('click', () => {
+        let next = Math.floor(Math.random() * SESSIONS.length);
+        if (next === state.sessionIndex && SESSIONS.length > 1) {
+          next = (next + 1) % SESSIONS.length;
+        }
+        selectSession(next);
+        showToast(`Beralih acak ke ${SESSIONS[next].num}: ${SESSIONS[next].shortLabel}`);
+      });
+
+      // Tampilkan / Sembunyikan Tata Cara Sidang
+      document.getElementById('btnToggleGuide').addEventListener('click', () => {
+        state.guideOpen = !state.guideOpen;
+        renderGuideVisibility();
+        if (state.guideOpen) {
+          document.getElementById('guideCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      document.getElementById('btnCollapseGuide').addEventListener('click', () => {
+        state.guideOpen = false;
+        renderGuideVisibility();
+      });
+      document.getElementById('btnStartDebate').addEventListener('click', () => {
+        stopGuideAudio();
+        state.guideOpen = false;
+        renderGuideVisibility();
+        document.getElementById('promptCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Panduan ditutup — selamat bersidang!');
+      });
+
+      // Kontrol Audio khusus Tata Cara Sidang
+      document.getElementById('btnTopGuideAudio').addEventListener('click', () => {
+        if (state.guideSpeechState === 'idle') {
+          speakGuideStepAt(0, false);
+        } else {
+          stopGuideAudio('Audio tata cara dihentikan.');
+        }
+      });
+      document.getElementById('btnGuidePlayAll').addEventListener('click', () => {
+        speakGuideStepAt(0, false);
+      });
+      document.getElementById('btnGuidePause').addEventListener('click', () => {
+        togglePauseGuideAudio();
+      });
+      document.getElementById('btnGuideStop').addEventListener('click', () => {
+        stopGuideAudio('Audio tata cara dihentikan.');
+      });
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.guideRate = Number(btn.dataset.rate);
+          syncGuideAudioUI();
+          if (state.guideSpeechState === 'playing' && state.guideActiveStep >= 0) {
+            speakGuideStepAt(state.guideActiveStep, state.guideSingleMode);
+          }
+        });
+      });
+
+      // Fullscreen
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {
+            showToast('Mode layar penuh tidak didukung pada bingkai ini.');
+          });
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        document.getElementById('fsLabel').textContent = document.fullscreenElement ? 'Keluar Penuh' : 'Fullscreen';
+      });
+
+      // Buka/Tutup Lab Visual
+      document.getElementById('btnOpenLab').addEventListener('click', () => openLabModal());
+      document.getElementById('btnInlineLab').addEventListener('click', () => openLabModal());
+      document.getElementById('labCloseTop').addEventListener('click', () => closeLabModal());
+      document.getElementById('btnCloseLab').addEventListener('click', () => closeLabModal());
+      document.getElementById('labModal').addEventListener('click', (e) => {
+        if (e.target.id === 'labModal') closeLabModal();
+      });
+      document.getElementById('labAngleSlider').addEventListener('input', (e) => {
+        stopLabSweep();
+        renderLab(Number(e.target.value));
+      });
+      document.getElementById('btnLabSweep').addEventListener('click', () => {
+        if (state.labSweepTimer) {
+          stopLabSweep();
+        } else {
+          document.getElementById('btnLabSweep').textContent = 'Hentikan Putaran';
+          state.labSweepTimer = setInterval(() => {
+            renderLab((state.labAngle + 2) % 361);
+          }, 45);
+        }
+      });
+
+      // Toggle Jebakan / Batas Berlaku
+      document.getElementById('btnToggleTrap').addEventListener('click', () => {
+        state.trapOpen = !state.trapOpen;
+        renderPromptCard();
+      });
+
+      // Reset tanda terpakai
+      document.getElementById('btnResetSessionUsed').addEventListener('click', () => {
+        const sId = SESSIONS[state.sessionIndex].id;
+        Object.keys(state.usedRoles).forEach(k => {
+          if (k.startsWith(sId + ':')) delete state.usedRoles[k];
+        });
+        state.usedChallenges = {};
+        saveUsed();
+        renderTables();
+        renderChallenges();
+        showToast(`Semua tanda terpakai di ${SESSIONS[state.sessionIndex].num} & tantangan direset.`);
+      });
+
+      // Timer controls
+      document.getElementById('btnTimerStart').addEventListener('click', () => startTimer());
+      document.getElementById('btnTimerPause').addEventListener('click', () => pauseTimer());
+      document.getElementById('btnTimerReset').addEventListener('click', () => resetTimer());
+      document.getElementById('btnTimerAdd').addEventListener('click', () => addTimerSeconds(30));
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          resetTimer(Number(btn.dataset.sec));
+        });
+      });
+
+      // Modal Kartu Aktif controls
+      document.getElementById('modalCloseTop').addEventListener('click', () => closeCardModal());
+      document.getElementById('btnCloseModal').addEventListener('click', () => closeCardModal());
+      document.getElementById('cardModal').addEventListener('click', (e) => {
+        if (e.target.id === 'cardModal') closeCardModal();
+      });
+      document.getElementById('btnToggleCardUsed').addEventListener('click', () => {
+        const card = state.activeModalCard;
+        if (!card) return;
+        if (card.type === 'role') {
+          if (state.usedRoles[card.key]) delete state.usedRoles[card.key];
+          else state.usedRoles[card.key] = true;
+          renderTables();
+        } else {
+          if (state.usedChallenges[card.key]) delete state.usedChallenges[card.key];
+          else state.usedChallenges[card.key] = true;
+          renderChallenges();
+        }
+        saveUsed();
+        syncModalUsedBtn();
+      });
+      document.getElementById('btnStartTimerFromModal').addEventListener('click', () => {
+        resetTimer(state.timerDefault);
+        startTimer();
+        closeCardModal();
+        showToast(`Timer ${state.timerDefault} detik dimulai!`);
+      });
+
+      // Catatan Kesimpulan Kelas
+      const noteInput = document.getElementById('conclusionInput');
+      noteInput.addEventListener('input', () => {
+        const s = SESSIONS[state.sessionIndex];
+        state.notes[s.id] = noteInput.value;
+        saveNotes();
+        document.getElementById('saveStatus').textContent = 'Tersimpan otomatis ✓';
+      });
+
+      document.querySelectorAll('.starter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = SESSIONS[state.sessionIndex];
+          const starter = btn.dataset.starter || '';
+          const cur = noteInput.value.trim();
+          noteInput.value = cur ? `${cur} ${starter}` : starter;
+          state.notes[s.id] = noteInput.value;
+          saveNotes();
+          noteInput.focus();
+          document.getElementById('saveStatus').textContent = 'Tersimpan otomatis ✓';
+        });
+      });
+
+      document.getElementById('btnCopyNote').addEventListener('click', () => {
+        const s = SESSIONS[state.sessionIndex];
+        const text = `[${s.num}: ${s.title}]\nKesimpulan Kelas: ${noteInput.value.trim() || '(belum diisi)'}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Catatan sesi berhasil disalin!');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      document.getElementById('btnExportAllNotes').addEventListener('click', () => {
+        const lines = [
+          'KESIMPULAN SIDANG MEJA BUNDAR: TRIGONOMETRI (MATEMATIKA SMA)',
+          '==============================================================',
+          ''
+        ];
+        SESSIONS.forEach(s => {
+          lines.push(`${s.num} — ${s.title}`);
+          lines.push(`Pemantik: ${s.pemantik}`);
+          lines.push(`Kesimpulan: ${(state.notes[s.id] || '').trim() || '(belum diisi)'}`);
+          lines.push('');
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kesimpulan-sidang-trigonometri.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Berhasil mengunduh catatan semua sesi!');
+      });
+
+      document.getElementById('btnClearNote').addEventListener('click', () => {
+        const s = SESSIONS[state.sessionIndex];
+        state.notes[s.id] = '';
+        noteInput.value = '';
+        saveNotes();
+        document.getElementById('saveStatus').textContent = 'Catatan sesi ini dikosongkan';
+        showToast(`Catatan ${s.num} dikosongkan.`);
+      });
+
+      // Hentikan audio saat halaman ditutup
+      window.addEventListener('beforeunload', () => {
+        stopGuideAudio();
+      });
+
+      // Pintasan keyboard untuk guru (wireless clicker / keyboard)
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const isTyping = tag === 'textarea' || tag === 'input';
+
+        if (e.key === 'Escape') {
+          if (document.getElementById('cardModal').classList.contains('open')) closeCardModal();
+          if (document.getElementById('labModal').classList.contains('open')) closeLabModal();
+          return;
+        }
+
+        if (isTyping) return;
+
+        if (e.key === ' ') {
+          e.preventDefault();
+          if (state.timerRunning) pauseTimer(); else startTimer();
+        } else if (e.key === 'ArrowRight') {
+          selectSession(state.sessionIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          selectSession(state.sessionIndex - 1);
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Catatan sesi berhasil disalin!');
+      } catch (e) {
+        showToast('Salin otomatis gagal — silakan blok teks manual.');
+      }
+    }
+
+    // Boot aplikasi
+    loadStorage();
+    renderGuideSteps();
+    renderAll();
+    updateTimerUI();
+    initEvents();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>

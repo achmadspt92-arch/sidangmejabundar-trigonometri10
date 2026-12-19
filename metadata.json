@@ -1,0 +1,6 @@
+{
+  "name": "Sidang Meja Bundar: Trigonometri (Matematika SMA)",
+  "description": "Papan sidang diskusi kelas interaktif berbasis kartu argumen untuk materi Trigonometri SMA, dirancang offline satu berkas HTML untuk papan interaktif digital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
